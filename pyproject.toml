@@ -2,7 +2,7 @@
 name = "processa-ja"
 version = "0.1.0"
 description = "Abra uma ação no Juizado Especial Cível com IA — Claude Code + Playwright MCP"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "AGPL-3.0-only"
 
 [tool.pytest.ini_options]

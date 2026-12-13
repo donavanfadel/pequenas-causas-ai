@@ -40,7 +40,7 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado
 - Node.js 18 ou superior (para o Playwright MCP via `npx`)
-- Python 3.10 ou superior (scripts de triagem, validação e conversão de imagens; o agente instala o que faltar com `pip install -r requirements.txt`)
+- Python 3.11 ou superior (scripts de triagem, validação e conversão de imagens; o agente instala o que faltar com `pip install -r requirements.txt`)
 - Conta gov.br ou certificado digital (para entrar no eproc)
 - Um caso que caiba no JEC sem advogado: **até 20 salários mínimos — hoje, R$ 32.420,00** (dez/2026). A triagem consulta o valor atualizado no Banco Central e avisa o limite do dia.
 
