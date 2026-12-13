@@ -1,6 +1,6 @@
 {
   "id": "2026-12-01-loja-exemplo",
-  "fase_atual": "redacao",
+  "fase_atual": "jurisprudencia",
   "triagem": {
     "cabe_no_jec": true,
     "motivo": "Cabe no JEC sem advogado: valor de R$ 3.450,00 dentro do limite de 20 salários mínimos (R$ 32.420,00), autor e réu admitidos e matéria sem perícia complexa.",
@@ -23,6 +23,9 @@
     "tipo": "pessoa_fisica",
     "nome": "Fulano de Tal",
     "documento": "000.000.000-00",
+    "nacionalidade": "brasileira",
+    "estado_civil": "solteiro",
+    "profissao": "analista administrativo",
     "endereco": {
       "logradouro": "Rua Exemplo",
       "numero": "100",
@@ -31,7 +34,8 @@
       "uf": "SP",
       "cep": "00000-000"
     },
-    "email": "fulano@exemplo.com"
+    "email": "fulano@exemplo.com",
+    "telefone": "(00) 00000-0000"
   },
   "reus": [
     {
@@ -45,7 +49,8 @@
         "cidade": "São Paulo",
         "uf": "SP",
         "cep": "00000-000"
-      }
+      },
+      "nome_fantasia": "Loja Exemplo"
     }
   ],
   "fatos": [
@@ -86,17 +91,32 @@
   "valor_causa": 3450.0,
   "provas": [
     {
+      "id": "d1",
+      "tipo": "identidade",
+      "descricao": "Documento de identidade do autor",
+      "arquivo": "provas/identidade.pdf"
+    },
+    {
+      "id": "d2",
+      "tipo": "comprovante_endereco",
+      "descricao": "Comprovante de endereço do autor",
+      "arquivo": "provas/comprovante-endereco.pdf"
+    },
+    {
       "id": "p1",
+      "tipo": "documento_do_caso",
       "descricao": "Comprovante do pedido e do pagamento",
       "arquivo": "provas/p1-pedido.pdf"
     },
     {
       "id": "p2",
+      "tipo": "documento_do_caso",
       "descricao": "Tela de rastreio sem entrega",
       "arquivo": "provas/p2-rastreio.pdf"
     },
     {
       "id": "p3",
+      "tipo": "documento_do_caso",
       "descricao": "Protocolos de reclamação",
       "arquivo": "provas/p3-reclamacoes.pdf"
     }

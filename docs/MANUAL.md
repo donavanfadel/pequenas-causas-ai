@@ -59,8 +59,13 @@ Digite:
 O agente faz algumas perguntas rápidas: contra quem é, quanto você quer pedir, onde você mora. No final ele diz se cabe no JEC e em qual comarca. Se não couber, ele explica o motivo e para.
 
 ### Etapa 2 — Entrevista
-Conte o que aconteceu com suas palavras. O agente pergunta o que faltar (datas, valores, números de protocolo) e monta uma lista de documentos.
-Coloque seus PDFs na pasta que ele indicar (`casos/<seu-caso>/provas/`).
+Conte o que aconteceu com suas palavras. O agente pergunta o que faltar (seus dados, os dados da empresa, datas, valores, números de protocolo), uma coisa de cada vez.
+
+**Seus documentos:** quando ele pedir, mande do jeito que você tiver: **foto, print ou PDF**. Você pode arrastar o arquivo para a janela do agente, colar o caminho do arquivo ou copiar para a pasta `casos/<seu-caso>/recebidos/`. O agente converte para PDF (o tribunal só aceita PDF), dá um nome organizado e guarda em `casos/<seu-caso>/provas/`. Seus arquivos originais não são apagados.
+
+Além das provas do caso, você vai precisar de um **documento de identidade com foto** e de um **comprovante de endereço**.
+
+Se faltar alguma coisa, o agente gera o arquivo `casos/<seu-caso>/pendencias.md` com a lista do que falta. Pode parar e voltar depois: ele continua de onde parou.
 
 ### Etapa 3 — Jurisprudência
 O agente busca decisões parecidas com o seu caso. Só entram na petição as que tiverem link oficial. Abra os links se quiser conferir.
@@ -93,6 +98,8 @@ Depois de protocolar, anote o número do processo. Você recebe as intimações 
 **E se o eproc mudar de layout?** O agente lê a tela a cada passo e se adapta a mudanças pequenas. Se não reconhecer algo, ele para e te avisa.
 
 **Minha comarca ainda usa e-SAJ.** Por enquanto o preenchimento automático é só para o eproc. As etapas 1 a 4 funcionam igual, e você protocola manualmente com o PDF gerado.
+
+**Posso usar com o Codex ou outro agente em vez do Claude Code?** Sim. O arquivo `AGENTS.md` explica o fluxo para qualquer agente, e os scripts são Python comum. Para a etapa 5, cadastre o navegador (Playwright MCP: comando `npx`, argumento `@playwright/mcp@latest`) na configuração de MCP do seu agente. O projeto é testado principalmente com o Claude Code.
 
 **Posso usar para outra pessoa?** Só advogados podem peticionar em nome de terceiros. Use para o seu próprio caso.
 

@@ -33,13 +33,14 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 - **Não inventa jurisprudência.** Cada decisão citada precisa ter link de fonte oficial ou não entra.
 - **Não para no texto.** Um agente com navegador (Playwright MCP) preenche o eproc de verdade, lendo a tela a cada passo em vez de depender de seletores fixos.
 - **Humano no controle.** Senha, login e o clique final são sempre seus. O agente nunca vê sua credencial.
+- **Funciona com outros agentes.** O padrão é o Claude Code, mas o `AGENTS.md` permite usar Codex e outros com as mesmas regras.
 - **Dados ficam na sua máquina.** Casos ficam em `casos/`, que é ignorada pelo Git.
 
 ## Requisitos
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado
 - Node.js 18 ou superior (para o Playwright MCP via `npx`)
-- Python 3.10 ou superior (scripts de triagem e validação)
+- Python 3.10 ou superior (scripts de triagem, validação e conversão de imagens; o agente instala o que faltar com `pip install -r requirements.txt`)
 - Conta gov.br ou certificado digital (para entrar no eproc)
 - Um caso que caiba no JEC sem advogado: **até 20 salários mínimos — hoje, R$ 32.420,00** (dez/2026). A triagem consulta o valor atualizado no Banco Central e avisa o limite do dia.
 
@@ -64,15 +65,16 @@ E conte o que aconteceu. O passo a passo completo está no [MANUAL](docs/MANUAL.
 ```
 pequenas-causas-ai/
 ├── CLAUDE.md                    # regras do agente (segurança, ordem das fases)
+├── AGENTS.md                    # as mesmas regras para Codex e outros agentes
 ├── .mcp.json                    # Playwright MCP (navegador)
 ├── .claude/
 │   ├── commands/processa-ja.md  # comando que orquestra o fluxo
 │   └── skills/                  # uma skill por fase
-├── scripts/                     # regras determinísticas (triagem, salário mínimo)
+├── scripts/                     # triagem, salário mínimo, validação do caso, imagem → PDF
 ├── dados/sistemas_tjsp.json     # eproc ou e-SAJ, com fonte e data de verificação
 ├── tests/                       # pytest
 ├── schemas/caso.schema.json     # contrato do pacote do caso
-├── exemplos/caso-exemplo.json   # caso fictício para testes
+├── exemplos/                    # caso fictício completo, com PDFs de prova fictícios
 ├── casos/                       # seus casos (fora do Git)
 └── docs/
     ├── MANUAL.md
@@ -94,7 +96,7 @@ pytest --rede     # inclui a consulta real ao salário mínimo no Banco Central
 |------|--------|
 | 0. Estrutura, manual, arquitetura | ✅ |
 | 1. Triagem | ✅ |
-| 2. Entrevista e pacote do caso | 🚧 |
+| 2. Entrevista e pacote do caso | ✅ |
 | 3. Jurisprudência | 🚧 |
 | 4. Redação e PDF | 🚧 |
 | 5. Protocolo no eproc | 🚧 |

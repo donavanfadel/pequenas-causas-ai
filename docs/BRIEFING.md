@@ -27,7 +27,9 @@ Um agente no Claude Code que leva uma pessoa sem advogado do relato do problema 
 5. **Rejeitado:** MCPs que guardam senha de certificado digital em `.env` ou similar (ex.: "PJE MCP Server"). Conectores remotos de terceiros (ex.: Elden) só como opcionais, nunca obrigatórios.
 6. **Contrato de dados:** `schemas/caso.schema.json`. Toda fase lê e escreve no `caso.json`. Mudou o schema, atualize o exemplo e os testes.
 7. **Privacidade:** dados reais só em `casos/` (ignorada pelo Git).
-8. **Tom:** chamativo no marketing, honesto no conteúdo. Nunca prometer vitória, nunca usar "advogado IA", sempre exibir o aviso legal.
+8. **Autonomia do agente:** quem clona o repositório abre o agente e ele conduz tudo: pergunta, recebe arquivos (foto, print ou PDF), converte, organiza, valida e gera as pendências. O usuário só conta o caso, entrega documentos, faz login e clica em Protocolar.
+9. **Multiagente:** Claude Code é o padrão, mas `AGENTS.md` permite seguir o fluxo com Codex e outros agentes. Scripts em Python puro, sem depender do Claude.
+10. **Tom:** chamativo no marketing, honesto no conteúdo. Nunca prometer vitória, nunca usar "advogado IA", sempre exibir o aviso legal.
 
 ## 4. Critério de pronto por fase
 
@@ -47,6 +49,8 @@ Um agente no Claude Code que leva uma pessoa sem advogado do relato do problema 
 - Gera `jurisprudencia.json` com 1 a 3 decisões, todas com link.
 - Cache local para não repetir consultas.
 - Se não achar nada bom, segue sem citação (no JEC isso é aceitável).
+- MCPs de jurisprudência configurados no projeto (ex.: `brlaw_mcp_server`), testados e documentados, com alternativa para outros agentes.
+- Skill de conhecimento jurídico do projeto (legislação e teses comuns do JEC, só com fonte verificável), usada nas fases 3 e 4.
 
 **Fase 4 — Petição**
 - `peticao.md` e `peticao.pdf` com a estrutura da skill.

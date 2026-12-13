@@ -18,7 +18,8 @@
   "properties": {
     "id": {
       "type": "string",
-      "description": "AAAA-MM-DD-apelido"
+      "description": "AAAA-MM-DD-apelido",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$"
     },
     "fase_atual": {
       "enum": [
@@ -161,6 +162,16 @@
               "type": "string"
             },
             "description": "ids das provas que sustentam o fato"
+          },
+          "data_aproximada": {
+            "type": "boolean",
+            "default": false,
+            "description": "true quando a pessoa só lembra o mês ou o período; a petição diz 'em meados de...' em vez do dia"
+          },
+          "relevante": {
+            "type": "boolean",
+            "default": true,
+            "description": "Fato que sustenta um pedido. Todo fato relevante precisa de pelo menos uma prova."
           }
         }
       }
@@ -219,7 +230,23 @@
           },
           "arquivo": {
             "type": "string",
-            "description": "Caminho relativo dentro da pasta do caso, em PDF"
+            "description": "Caminho relativo dentro da pasta do caso, em PDF",
+            "pattern": "(?i)\\.pdf$"
+          },
+          "tipo": {
+            "enum": [
+              "identidade",
+              "comprovante_endereco",
+              "contrato_social",
+              "comprovante_me_epp",
+              "documento_do_caso"
+            ],
+            "default": "documento_do_caso",
+            "description": "Documentos pessoais do autor ou prova dos fatos"
+          },
+          "origem": {
+            "type": "string",
+            "description": "Arquivo(s) originais de onde o PDF foi gerado (ex.: prints convertidos)"
           }
         }
       }
@@ -289,6 +316,9 @@
             },
             "cep": {
               "type": "string"
+            },
+            "complemento": {
+              "type": "string"
             }
           }
         },
@@ -297,6 +327,33 @@
         },
         "telefone": {
           "type": "string"
+        },
+        "nacionalidade": {
+          "type": "string",
+          "description": "Pessoa física (CPC, art. 319, II)"
+        },
+        "estado_civil": {
+          "enum": [
+            "solteiro",
+            "casado",
+            "divorciado",
+            "viuvo",
+            "separado",
+            "uniao_estavel"
+          ],
+          "description": "Pessoa física (CPC, art. 319, II)"
+        },
+        "profissao": {
+          "type": "string",
+          "description": "Pessoa física (CPC, art. 319, II)"
+        },
+        "nome_fantasia": {
+          "type": "string",
+          "description": "Nome comercial conhecido (ex.: nome da loja)"
+        },
+        "representante": {
+          "type": "string",
+          "description": "Quem assina pela ME/EPP autora (sócio ou administrador)"
         }
       }
     }
