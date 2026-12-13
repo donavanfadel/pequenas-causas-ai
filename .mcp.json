@@ -2,7 +2,15 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@playwright/mcp@latest"]
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "processa-ja-jurisprudencia": {
+      "command": "python",
+      "args": [
+        "scripts/mcp_jurisprudencia.py"
+      ]
     }
   }
 }

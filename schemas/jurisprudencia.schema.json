@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/donavanfadel/pequenas-causas-ai/blob/main/schemas/jurisprudencia.schema.json",
+  "title": "Jurisprudência do caso — Processa Já",
+  "description": "Decisões que a petição pode citar. Só entra aqui o que veio de uma busca registrada, com link oficial.",
+  "type": "object",
+  "required": ["caso_id", "gerado_em", "decisoes"],
+  "properties": {
+    "caso_id": { "type": "string" },
+    "gerado_em": { "type": "string", "format": "date-time" },
+    "decisoes": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/decisao" }
+    },
+    "sem_citacao_motivo": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Obrigatório quando não há decisões: por que o caso segue sem citação"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decisoes": { "maxItems": 0 } } },
+      "then": { "required": ["sem_citacao_motivo"] }
+    }
+  ],
+  "$defs": {
+    "decisao": {
+      "type": "object",
+      "required": [
+        "tribunal", "origem", "processo", "orgao_julgador", "data_julgamento", "ementa_trecho",
+        "link", "cd_acordao", "cd_foro", "consultado_em", "pedidos_relacionados", "por_que_se_aplica"
+      ],
+      "properties": {
+        "tribunal": { "const": "TJSP" },
+        "origem": { "enum": ["colegio_recursal", "segundo_grau"] },
+        "processo": {
+          "type": "string",
+          "pattern": "^\\d{7}-\\d{2}\\.\\d{4}\\.\\d\\.\\d{2}\\.\\d{4}$",
+          "description": "Número CNJ"
+        },
+        "orgao_julgador": { "type": "string", "minLength": 1 },
+        "relator": { "type": "string" },
+        "data_julgamento": { "type": "string", "format": "date" },
+        "ementa_trecho": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Trecho copiado literalmente da ementa oficial"
+        },
+        "link": {
+          "type": "string",
+          "pattern": "^https://esaj\\.tjsp\\.jus\\.br/cjsg/getArquivo\\.do\\?cdAcordao=\\d+&cdForo=\\d+&casChecked=true$"
+        },
+        "cd_acordao": { "type": "string", "pattern": "^\\d+$" },
+        "cd_foro": { "type": "string", "pattern": "^\\d+$" },
+        "consultado_em": { "type": "string", "format": "date-time" },
+        "pedidos_relacionados": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": ["restituicao", "danos_materiais", "danos_morais", "obrigacao_de_fazer", "declaratoria", "tutela_urgencia", "outro"]
+          }
+        },
+        "por_que_se_aplica": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Uma frase simples ligando a decisão ao caso"
+        },
+        "arquivo": { "type": "string", "description": "PDF do inteiro teor baixado (jurisprudencia/<cd_acordao>.pdf)" }
+      }
+    }
+  }
+}

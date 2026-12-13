@@ -38,7 +38,7 @@ O Playwright MCP entrega ao modelo um snapshot de acessibilidade da página. O a
 | Clique em "Protocolar" | Usuário | Ação irreversível, em nome dele |
 
 **5. Jurisprudência só com fonte.**
-Modelos de linguagem inventam citações com facilidade. Aqui, nenhuma decisão entra na petição sem estar em `jurisprudencia.json` com link oficial.
+Modelos de linguagem inventam citações com facilidade. Aqui, a busca é feita por um MCP próprio (`scripts/mcp_jurisprudencia.py`, sobre a biblioteca `juscraper`) nas Turmas Recursais do TJSP, e cada resultado é gravado em `casos/<id>/jurisprudencia/buscas.json`. O validador só aceita em `jurisprudencia.json` decisões que estejam nesse registro, com os mesmos dados, trecho literal da ementa e link oficial que abre o PDF. Cache local e limite de consultas protegem o site do tribunal.
 
 **6. Privacidade por padrão.**
 Dados pessoais ficam em `casos/`, que é ignorada pelo Git. Nenhum dado de caso é gravado em outro lugar do repositório.

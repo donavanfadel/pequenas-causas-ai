@@ -42,6 +42,7 @@ Se não tiver certeza, não tem problema: a primeira etapa (triagem) verifica is
 ```bash
 git clone https://github.com/donavanfadel/pequenas-causas-ai.git
 cd pequenas-causas-ai
+pip install -r requirements.txt
 claude
 ```
 
@@ -68,7 +69,11 @@ Além das provas do caso, você vai precisar de um **documento de identidade com
 Se faltar alguma coisa, o agente gera o arquivo `casos/<seu-caso>/pendencias.md` com a lista do que falta. Pode parar e voltar depois: ele continua de onde parou.
 
 ### Etapa 3 — Jurisprudência
-O agente busca decisões parecidas com o seu caso. Só entram na petição as que tiverem link oficial. Abra os links se quiser conferir.
+O agente busca decisões das **Turmas Recursais do TJSP** (que julgam os recursos do próprio Juizado) parecidas com o seu caso, lê cada uma e escolhe no máximo três. Cada decisão vem com o link oficial do TJSP: abra se quiser conferir.
+
+Ele também conta o que achou com honestidade: se as decisões se dividem sobre algum pedido (por exemplo, dano moral), ele avisa. Se não achar nada bom, a petição segue sem citação, o que é normal no Juizado.
+
+**Opcional (STJ/STF):** quem quiser pesquisar também nos tribunais superiores pode instalar o `brlaw_mcp_server` com `python scripts/instalar_brlaw.py` (precisa de `uv` e Google Chrome).
 
 ### Etapa 4 — Petição
 O agente escreve a petição e gera o PDF. **Leia inteira.** Confira nomes, CPF/CNPJ, datas, valores e pedidos. Peça ajustes à vontade.
@@ -99,7 +104,7 @@ Depois de protocolar, anote o número do processo. Você recebe as intimações 
 
 **Minha comarca ainda usa e-SAJ.** Por enquanto o preenchimento automático é só para o eproc. As etapas 1 a 4 funcionam igual, e você protocola manualmente com o PDF gerado.
 
-**Posso usar com o Codex ou outro agente em vez do Claude Code?** Sim. O arquivo `AGENTS.md` explica o fluxo para qualquer agente, e os scripts são Python comum. Para a etapa 5, cadastre o navegador (Playwright MCP: comando `npx`, argumento `@playwright/mcp@latest`) na configuração de MCP do seu agente. O projeto é testado principalmente com o Claude Code.
+**Posso usar com o Codex ou outro agente em vez do Claude Code?** Sim. O arquivo `AGENTS.md` explica o fluxo para qualquer agente, e os scripts são Python comum. Cadastre na configuração de MCP do seu agente o navegador (comando `npx`, argumento `@playwright/mcp@latest`) e a jurisprudência (comando `python`, argumento `scripts/mcp_jurisprudencia.py`). No Codex: `codex mcp add processa-ja-jurisprudencia -- python scripts/mcp_jurisprudencia.py`. Sem MCP, o agente usa `python scripts/jurisprudencia.py`. O projeto é testado principalmente com o Claude Code.
 
 **Posso usar para outra pessoa?** Só advogados podem peticionar em nome de terceiros. Use para o seu próprio caso.
 

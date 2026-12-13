@@ -31,7 +31,7 @@ Em quase todos os casos de consumo valem: CDC (Lei 8.078/1990), art. 6º (direit
 ## 5. Voo cancelado, atrasado ou bagagem extraviada
 **Perguntar:** voo, data, horário previsto e real, motivo informado, que assistência a companhia deu (comunicação, alimentação, hotel), gastos extras, compromissos perdidos; bagagem: quando foi registrada a falta, quando (e se) foi devolvida.
 **Provas:** bilhete/cartão de embarque, comunicações da companhia, comprovantes de gastos, RIB (registro de irregularidade de bagagem), prints do app.
-**Legislação:** Resolução ANAC 400/2016, art. 27 (assistência material: comunicação a partir de 1 hora de atraso, alimentação a partir de 2 horas, hospedagem a partir de 4 horas quando houver pernoite); CDC, art. 14.
+**Legislação:** Resolução ANAC 400/2016 (alterada em 2026): art. 21 (reacomodação, reembolso ou outra modalidade, à escolha do passageiro); art. 27 (alimentação a partir de 2 horas de espera; hospedagem, se houver pernoite, e traslado a partir de 4 horas); CDC, art. 14. Detalhes em `.claude/skills/fundamentos-juridicos/legislacao.md`.
 
 ## 6. Serviço pago e não prestado (ou mal prestado)
 **Perguntar:** o que foi contratado, quando, quanto, o que foi feito e o que faltou, prazos combinados, contatos.

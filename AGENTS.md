@@ -11,15 +11,23 @@ As fases são definidas em arquivos Markdown comuns. Se o seu agente não carreg
 | Início | [`.claude/commands/processa-ja.md`](.claude/commands/processa-ja.md) |
 | 1. Triagem | [`.claude/skills/triagem-jec/SKILL.md`](.claude/skills/triagem-jec/SKILL.md) |
 | 2. Entrevista | [`.claude/skills/entrevista-caso/SKILL.md`](.claude/skills/entrevista-caso/SKILL.md) e [`tipos-de-caso.md`](.claude/skills/entrevista-caso/tipos-de-caso.md) |
-| 3. Jurisprudência | [`.claude/skills/pesquisa-jurisprudencia/SKILL.md`](.claude/skills/pesquisa-jurisprudencia/SKILL.md) |
-| 4. Petição | [`.claude/skills/redacao-peticao/SKILL.md`](.claude/skills/redacao-peticao/SKILL.md) |
+| 3. Jurisprudência | [`.claude/skills/pesquisa-jurisprudencia/SKILL.md`](.claude/skills/pesquisa-jurisprudencia/SKILL.md) e [`fundamentos-juridicos`](.claude/skills/fundamentos-juridicos/SKILL.md) |
+| 4. Petição | [`.claude/skills/redacao-peticao/SKILL.md`](.claude/skills/redacao-peticao/SKILL.md) e [`fundamentos-juridicos`](.claude/skills/fundamentos-juridicos/SKILL.md) |
 | 5. Protocolo | [`.claude/skills/protocolo-eproc/SKILL.md`](.claude/skills/protocolo-eproc/SKILL.md) |
 
 Os scripts em `scripts/` são Python puro e funcionam com qualquer agente: `pip install -r requirements.txt` na primeira vez.
 
-## Navegador (fase 5)
+## Servidores MCP
 
-O projeto usa o Playwright MCP (`@playwright/mcp`). No Claude Code ele vem de `.mcp.json`. Em outros agentes, cadastre o mesmo servidor na configuração de MCP do seu agente (comando `npx`, argumento `@playwright/mcp@latest`). Veja o [MANUAL](docs/MANUAL.md).
+No Claude Code eles vêm de `.mcp.json`. Em outros agentes, cadastre-os na configuração de MCP do seu agente:
+
+| Servidor | Comando | Para quê |
+|---|---|---|
+| `playwright` | `npx @playwright/mcp@latest` | Navegador (fase 5) |
+| `processa-ja-jurisprudencia` | `python scripts/mcp_jurisprudencia.py` | Jurisprudência do TJSP com link oficial (fase 3) |
+| `brlaw` (opcional) | ver `python scripts/instalar_brlaw.py` | STJ/STF/TST |
+
+Exemplo no Codex: `codex mcp add processa-ja-jurisprudencia -- python scripts/mcp_jurisprudencia.py`. Sem MCP, use a linha de comando `python scripts/jurisprudencia.py` (mesmas regras).
 
 ## Regras invioláveis (repetidas aqui de propósito)
 

@@ -30,7 +30,7 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 
 ## Por que é diferente de "pedir uma petição pro ChatGPT"
 
-- **Não inventa jurisprudência.** Cada decisão citada precisa ter link de fonte oficial ou não entra.
+- **Não inventa jurisprudência.** As decisões vêm de busca real nas Turmas Recursais do TJSP (MCP próprio do projeto), com link oficial do inteiro teor. O validador recusa qualquer decisão que não tenha vindo da busca.
 - **Não para no texto.** Um agente com navegador (Playwright MCP) preenche o eproc de verdade, lendo a tela a cada passo em vez de depender de seletores fixos.
 - **Humano no controle.** Senha, login e o clique final são sempre seus. O agente nunca vê sua credencial.
 - **Funciona com outros agentes.** O padrão é o Claude Code, mas o `AGENTS.md` permite usar Codex e outros com as mesmas regras.
@@ -49,6 +49,7 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 ```bash
 git clone https://github.com/donavanfadel/pequenas-causas-ai.git
 cd pequenas-causas-ai
+pip install -r requirements.txt
 claude
 ```
 
@@ -66,11 +67,11 @@ E conte o que aconteceu. O passo a passo completo está no [MANUAL](docs/MANUAL.
 pequenas-causas-ai/
 ├── CLAUDE.md                    # regras do agente (segurança, ordem das fases)
 ├── AGENTS.md                    # as mesmas regras para Codex e outros agentes
-├── .mcp.json                    # Playwright MCP (navegador)
+├── .mcp.json                    # MCPs: Playwright (navegador) e jurisprudência do TJSP
 ├── .claude/
 │   ├── commands/processa-ja.md  # comando que orquestra o fluxo
 │   └── skills/                  # uma skill por fase
-├── scripts/                     # triagem, salário mínimo, validação do caso, imagem → PDF
+├── scripts/                     # triagem, salário mínimo, validação, imagem → PDF, jurisprudência, MCP
 ├── dados/sistemas_tjsp.json     # eproc ou e-SAJ, com fonte e data de verificação
 ├── tests/                       # pytest
 ├── schemas/caso.schema.json     # contrato do pacote do caso
@@ -97,7 +98,7 @@ pytest --rede     # inclui a consulta real ao salário mínimo no Banco Central
 | 0. Estrutura, manual, arquitetura | ✅ |
 | 1. Triagem | ✅ |
 | 2. Entrevista e pacote do caso | ✅ |
-| 3. Jurisprudência | 🚧 |
+| 3. Jurisprudência | ✅ |
 | 4. Redação e PDF | 🚧 |
 | 5. Protocolo no eproc | 🚧 |
 
