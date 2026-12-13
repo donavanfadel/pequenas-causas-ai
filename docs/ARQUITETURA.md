@@ -1,0 +1,51 @@
+# Arquitetura
+
+O Processa Já é um **agente orquestrado por skills** rodando no Claude Code. Não há backend, banco de dados nem servidor próprio: tudo roda na máquina do usuário.
+
+## Visão geral
+
+```mermaid
+flowchart LR
+    U([Usuário]) -->|/processa-ja| CC[Claude Code<br/>CLAUDE.md]
+    CC --> S1[triagem-jec]
+    S1 --> S2[entrevista-caso]
+    S2 -->|caso.json| S3[pesquisa-jurisprudencia]
+    S3 -->|jurisprudencia.json| S4[redacao-peticao]
+    S4 -->|peticao.pdf| S5[protocolo-eproc]
+    S5 <-->|Playwright MCP| B[(Navegador<br/>eproc TJSP)]
+    U -.->|login gov.br<br/>e clique final| B
+```
+
+## Decisões de projeto
+
+**1. Skills por fase, não um prompt gigante.**
+Cada fase tem uma skill com entrada e saída definidas. O Claude carrega só o que precisa naquele momento, e cada fase pode evoluir e ser testada separadamente.
+
+**2. Contrato de dados explícito (`caso.json`).**
+As fases se comunicam por um arquivo validado contra `schemas/caso.schema.json`. A petição e o preenchimento do eproc usam a mesma fonte, então não há divergência entre o que foi escrito e o que foi preenchido.
+
+**3. Navegação por leitura de tela, não por seletores fixos.**
+O Playwright MCP entrega ao modelo um snapshot de acessibilidade da página. O agente decide o próximo passo pelo que vê, o que torna o fluxo mais tolerante a mudanças de layout do eproc.
+
+**4. Humano no circuito nos pontos irreversíveis.**
+| Ponto | Quem faz | Por quê |
+|-------|----------|---------|
+| Login (gov.br / certificado) | Usuário | Credencial nunca passa pelo agente |
+| Aprovação da petição | Usuário | Responsabilidade pelo conteúdo |
+| Clique em "Protocolar" | Usuário | Ação irreversível, em nome dele |
+
+**5. Jurisprudência só com fonte.**
+Modelos de linguagem inventam citações com facilidade. Aqui, nenhuma decisão entra na petição sem estar em `jurisprudencia.json` com link oficial.
+
+**6. Privacidade por padrão.**
+Dados pessoais ficam em `casos/`, que é ignorada pelo Git. Nenhum dado de caso é gravado em outro lugar do repositório.
+
+## Riscos conhecidos
+
+| Risco | Mitigação |
+|-------|-----------|
+| Mudança de layout do eproc | Leitura de tela + parada segura quando a tela diverge do mapa |
+| Comarcas ainda no e-SAJ | Triagem identifica o sistema; protocolo manual com o PDF |
+| Erro de fato ou valor na petição | Revisão obrigatória pelo usuário antes da fase 5 |
+| Uso como serviço pago a terceiros | Aviso legal explícito (Lei 8.906/1994) |
+| Carga excessiva em sites públicos | Poucas consultas, cache local, sem raspagem em massa |

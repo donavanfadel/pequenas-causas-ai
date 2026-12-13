@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-01-loja-exemplo",
+  "fase_atual": "redacao",
+  "triagem": {
+    "cabe_no_jec": true,
+    "motivo": "Relação de consumo, valor baixo, prova documental, sem perícia.",
+    "comarca": "Cidade Fictícia",
+    "sistema": "eproc",
+    "renuncia_excedente": false
+  },
+  "autor": {
+    "tipo": "pessoa_fisica",
+    "nome": "Fulano de Tal",
+    "documento": "000.000.000-00",
+    "endereco": { "logradouro": "Rua Exemplo", "numero": "100", "bairro": "Centro", "cidade": "Cidade Fictícia", "uf": "SP", "cep": "00000-000" },
+    "email": "fulano@exemplo.com"
+  },
+  "reus": [
+    {
+      "tipo": "pessoa_juridica",
+      "nome": "Loja Exemplo Comércio Eletrônico Ltda.",
+      "documento": "00.000.000/0001-00",
+      "endereco": { "logradouro": "Avenida Modelo", "numero": "1", "bairro": "Centro", "cidade": "São Paulo", "uf": "SP", "cep": "00000-000" }
+    }
+  ],
+  "fatos": [
+    { "data": "2026-10-05", "descricao": "Compra de um fone de ouvido no site da ré por R$ 450,00, com entrega prevista para 15/10/2026.", "provas": ["p1"] },
+    { "data": "2026-10-15", "descricao": "O produto não foi entregue.", "provas": ["p2"] },
+    { "data": "2026-10-20", "descricao": "Reclamação no SAC (protocolo 123456) e no consumidor.gov.br, sem solução.", "provas": ["p3"] }
+  ],
+  "pedidos": [
+    { "tipo": "restituicao", "descricao": "Devolução do valor pago, com correção e juros.", "valor": 450.0 },
+    { "tipo": "danos_morais", "descricao": "Indenização pelo descaso e tempo perdido.", "valor": 3000.0 }
+  ],
+  "valor_causa": 3450.0,
+  "provas": [
+    { "id": "p1", "descricao": "Comprovante do pedido e do pagamento", "arquivo": "provas/p1-pedido.pdf" },
+    { "id": "p2", "descricao": "Tela de rastreio sem entrega", "arquivo": "provas/p2-rastreio.pdf" },
+    { "id": "p3", "descricao": "Protocolos de reclamação", "arquivo": "provas/p3-reclamacoes.pdf" }
+  ]
+}

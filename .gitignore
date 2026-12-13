@@ -1,0 +1,16 @@
+# Casos reais: dados pessoais, nunca vão para o Git
+casos/*
+!casos/.gitkeep
+
+# Segredos e locais
+.env
+.env.*
+.claude/settings.local.json
+
+# Node / Playwright
+node_modules/
+.playwright-mcp/
+
+# Sistema
+.DS_Store
+Thumbs.db

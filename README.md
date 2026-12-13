@@ -1,0 +1,94 @@
+# ⚖️ Processa Já
+
+**Abra uma ação no Juizado Especial Cível conversando com uma IA.**
+Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição, busca jurisprudência real e preenche o peticionamento no site do tribunal por você. No final, quem confere e clica em "Protocolar" é você.
+
+> Repositório: `pequenas-causas-ai` · Produto: **Processa Já** · Tribunal suportado: **TJSP (eproc)**
+
+> [!WARNING]
+> **Isto não é um advogado e não substitui um.** O Processa Já é uma ferramenta de automação de redação e de navegação. Não oferece consultoria jurídica, não garante resultado e não há advogado responsável pelo conteúdo gerado. Leia o [AVISO LEGAL](AVISO-LEGAL.md) antes de usar.
+
+---
+
+## O que ele faz
+
+```
+ você conta o caso  ──►  triagem  ──►  entrevista  ──►  jurisprudência  ──►  petição  ──►  eproc
+                         cabe no      fatos, datas,     decisões reais      PDF no        login seu,
+                         JEC?         provas, valores   com link            padrão TJSP   resto ele preenche
+```
+
+| Fase | Skill | O que acontece |
+|------|-------|----------------|
+| 1 | `triagem-jec` | Verifica se o caso cabe no JEC: valor, complexidade, quem pode ser autor, foro, eproc ou e-SAJ |
+| 2 | `entrevista-caso` | Entrevista guiada; gera o **pacote do caso** (`caso.json`) e o checklist de provas |
+| 3 | `pesquisa-jurisprudencia` | Busca decisões reais; só entra na petição o que tiver fonte verificável |
+| 4 | `redacao-peticao` | Redige a petição inicial e gera o PDF |
+| 5 | `protocolo-eproc` | Abre o eproc no navegador, **espera você fazer login**, preenche tudo e **para antes de protocolar** |
+
+## Por que é diferente de "pedir uma petição pro ChatGPT"
+
+- **Não inventa jurisprudência.** Cada decisão citada precisa ter link de fonte oficial ou não entra.
+- **Não para no texto.** Um agente com navegador (Playwright MCP) preenche o eproc de verdade, lendo a tela a cada passo em vez de depender de seletores fixos.
+- **Humano no controle.** Senha, login e o clique final são sempre seus. O agente nunca vê sua credencial.
+- **Dados ficam na sua máquina.** Casos ficam em `casos/`, que é ignorada pelo Git.
+
+## Requisitos
+
+- [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado
+- Node.js 18 ou superior (para o Playwright MCP via `npx`)
+- Conta gov.br ou certificado digital (para entrar no eproc)
+- Um caso que caiba no JEC sem advogado: **até 20 salários mínimos**
+
+## Começo rápido
+
+```bash
+git clone https://github.com/donavanfadel/pequenas-causas-ai.git
+cd pequenas-causas-ai
+claude
+```
+
+Dentro do Claude Code:
+
+```
+/processa-ja
+```
+
+E conte o que aconteceu. O passo a passo completo está no [MANUAL](docs/MANUAL.md).
+
+## Estrutura
+
+```
+pequenas-causas-ai/
+├── CLAUDE.md                    # regras do agente (segurança, ordem das fases)
+├── .mcp.json                    # Playwright MCP (navegador)
+├── .claude/
+│   ├── commands/processa-ja.md  # comando que orquestra o fluxo
+│   └── skills/                  # uma skill por fase
+├── schemas/caso.schema.json     # contrato do pacote do caso
+├── exemplos/caso-exemplo.json   # caso fictício para testes
+├── casos/                       # seus casos (fora do Git)
+└── docs/
+    ├── MANUAL.md
+    ├── BRIEFING.md              # contexto e decisões para quem desenvolve
+    └── ARQUITETURA.md
+```
+
+## Status
+
+| Fase | Status |
+|------|--------|
+| 0. Estrutura, manual, arquitetura | ✅ |
+| 1. Triagem | 🚧 |
+| 2. Entrevista e pacote do caso | 🚧 |
+| 3. Jurisprudência | 🚧 |
+| 4. Redação e PDF | 🚧 |
+| 5. Protocolo no eproc | 🚧 |
+
+## Autor
+
+**[Donavan Fadel](https://github.com/donavanfadel)** — Gerente de TI, especialista em Governança de TI e Cibersegurança (Unicamp), construindo soluções práticas com IA.
+
+## Licença
+
+[AGPL-3.0](LICENSE) © 2026 Donavan Fadel. Use, estude, melhore. Se você modificar o projeto e oferecê-lo a outras pessoas, inclusive como serviço pela internet, precisa publicar o código-fonte sob a mesma licença. Se for oferecer isso como serviço a terceiros, leia o [AVISO LEGAL](AVISO-LEGAL.md) primeiro.

@@ -1,0 +1,101 @@
+# Manual do Processa Já
+
+Este manual é para quem nunca entrou com uma ação na Justiça e nunca usou o Claude Code. Siga na ordem.
+
+---
+
+## 1. Antes de começar: seu caso cabe aqui?
+
+O Processa Já serve para o **Juizado Especial Cível (JEC)** do **Tribunal de Justiça de São Paulo**, sem advogado. Em geral, cabe quando:
+
+- o valor total que você pede é de **até 20 salários mínimos**;
+- você é **pessoa física** ou **microempresa**;
+- o problema pode ser provado com **documentos, prints e testemunhas**, sem perícia técnica;
+- a outra parte **não é** prefeitura, estado ou órgão público.
+
+Exemplos comuns: compra não entregue, cobrança indevida, produto com defeito sem troca, voo cancelado, serviço pago e não prestado.
+
+Se não tiver certeza, não tem problema: a primeira etapa (triagem) verifica isso com você.
+
+## 2. O que você precisa ter
+
+| Item | Para quê |
+|------|----------|
+| Computador com Windows, macOS ou Linux | Rodar o Claude Code e o navegador |
+| [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado | É o agente que conduz tudo |
+| Node.js 18 ou superior | Necessário para o navegador automatizado |
+| Git | Para baixar o projeto |
+| Conta gov.br ou certificado digital | Para você entrar no eproc |
+| Documentos do caso em PDF | Notas, prints, contratos, protocolos de reclamação |
+
+## 3. Instalação
+
+```bash
+git clone https://github.com/donavanfadel/pequenas-causas-ai.git
+cd pequenas-causas-ai
+claude
+```
+
+Na primeira vez, o Claude Code vai perguntar se você confia na pasta e se autoriza o servidor `playwright` (o navegador). Aceite os dois.
+
+## 4. Usando, passo a passo
+
+Digite:
+
+```
+/processa-ja
+```
+
+### Etapa 1 — Triagem
+O agente faz algumas perguntas rápidas: contra quem é, quanto você quer pedir, onde você mora. No final ele diz se cabe no JEC e em qual comarca. Se não couber, ele explica o motivo e para.
+
+### Etapa 2 — Entrevista
+Conte o que aconteceu com suas palavras. O agente pergunta o que faltar (datas, valores, números de protocolo) e monta uma lista de documentos.
+Coloque seus PDFs na pasta que ele indicar (`casos/<seu-caso>/provas/`).
+
+### Etapa 3 — Jurisprudência
+O agente busca decisões parecidas com o seu caso. Só entram na petição as que tiverem link oficial. Abra os links se quiser conferir.
+
+### Etapa 4 — Petição
+O agente escreve a petição e gera o PDF. **Leia inteira.** Confira nomes, CPF/CNPJ, datas, valores e pedidos. Peça ajustes à vontade.
+
+### Etapa 5 — Preenchimento no eproc
+1. Uma janela do navegador abre no site do eproc.
+2. O agente avisa: **faça o login você mesmo** (gov.br ou certificado). Ele não vê nem digita sua senha.
+3. Quando terminar, diga "pronto" no Claude Code.
+4. O agente preenche as telas, cadastra as partes e anexa os PDFs.
+5. Ele para na tela de revisão e mostra um resumo.
+6. **Confira tudo e clique você em "Protocolar".**
+
+Depois de protocolar, anote o número do processo. Você recebe as intimações pelo próprio eproc e pelo e-mail cadastrado.
+
+## 5. Depois de protocolar
+
+- Normalmente o próximo passo é uma **audiência de conciliação**. Fique atento à data.
+- Se a empresa propuser acordo, você decide se aceita.
+- **Recurso exige advogado.** Se perder e quiser recorrer, procure um advogado ou a Defensoria.
+
+## 6. Perguntas frequentes
+
+**É seguro?** Sua senha nunca passa pelo agente. Os dados do caso ficam só no seu computador, na pasta `casos/`. A conversa com o Claude é processada pela Anthropic conforme os termos dela.
+
+**Quanto custa?** O Processa Já é gratuito. No JEC não há custas na primeira instância. O Claude Code exige um plano da Anthropic.
+
+**E se o eproc mudar de layout?** O agente lê a tela a cada passo e se adapta a mudanças pequenas. Se não reconhecer algo, ele para e te avisa.
+
+**Minha comarca ainda usa e-SAJ.** Por enquanto o preenchimento automático é só para o eproc. As etapas 1 a 4 funcionam igual, e você protocola manualmente com o PDF gerado.
+
+**Posso usar para outra pessoa?** Só advogados podem peticionar em nome de terceiros. Use para o seu próprio caso.
+
+## 7. Problemas comuns
+
+| Sintoma | O que fazer |
+|---------|-------------|
+| `/processa-ja` não aparece | Confirme que abriu o `claude` dentro da pasta do projeto |
+| Navegador não abre | Rode `node -v` (precisa ser 18+) e reinicie o Claude Code |
+| Login gov.br pede selo de confiabilidade | Eleve o nível da sua conta no app gov.br |
+| Agente parou dizendo que a tela é diferente | Normal após atualizações do eproc; descreva o que vê ou termine manualmente |
+
+---
+
+Leia também o [AVISO LEGAL](../AVISO-LEGAL.md) e a [ARQUITETURA](ARQUITETURA.md).
