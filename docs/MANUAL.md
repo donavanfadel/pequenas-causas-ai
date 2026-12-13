@@ -9,9 +9,18 @@ Este manual é para quem nunca entrou com uma ação na Justiça e nunca usou o 
 O Processa Já serve para o **Juizado Especial Cível (JEC)** do **Tribunal de Justiça de São Paulo**, sem advogado. Em geral, cabe quando:
 
 - o valor total que você pede é de **até 20 salários mínimos**;
-- você é **pessoa física** ou **microempresa**;
+- você é **pessoa física** ou **microempresa** (ou empresa de pequeno porte);
 - o problema pode ser provado com **documentos, prints e testemunhas**, sem perícia técnica;
 - a outra parte **não é** prefeitura, estado ou órgão público.
+
+> [!IMPORTANT]
+> **Quanto você pode pedir sem advogado: até R$ 32.420,00** (valor de dezembro de 2026).
+>
+> Esse limite é de 20 salários mínimos (20 × R$ 1.621,00). Some **tudo** o que você quer pedir: devolução do dinheiro, prejuízos e danos morais. Se a soma passar desse valor, você tem duas escolhas:
+> - **pedir no máximo R$ 32.420,00 e abrir mão do resto** (depois não dá para voltar atrás); ou
+> - **procurar um advogado ou a Defensoria Pública.**
+>
+> O limite muda quando o salário mínimo sobe, normalmente em janeiro. Não precisa fazer conta: na triagem o Processa Já consulta o valor do dia no Banco Central e te diz o limite certo.
 
 Exemplos comuns: compra não entregue, cobrança indevida, produto com defeito sem troca, voo cancelado, serviço pago e não prestado.
 

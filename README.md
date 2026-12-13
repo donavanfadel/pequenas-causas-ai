@@ -3,6 +3,8 @@
 **Abra uma ação no Juizado Especial Cível conversando com uma IA.**
 Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição, busca jurisprudência real e preenche o peticionamento no site do tribunal por você. No final, quem confere e clica em "Protocolar" é você.
 
+[![testes](https://github.com/donavanfadel/pequenas-causas-ai/actions/workflows/testes.yml/badge.svg)](https://github.com/donavanfadel/pequenas-causas-ai/actions/workflows/testes.yml)
+
 > Repositório: `pequenas-causas-ai` · Produto: **Processa Já** · Tribunal suportado: **TJSP (eproc)**
 
 > [!WARNING]
@@ -37,8 +39,9 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado
 - Node.js 18 ou superior (para o Playwright MCP via `npx`)
+- Python 3.10 ou superior (scripts de triagem e validação)
 - Conta gov.br ou certificado digital (para entrar no eproc)
-- Um caso que caiba no JEC sem advogado: **até 20 salários mínimos**
+- Um caso que caiba no JEC sem advogado: **até 20 salários mínimos — hoje, R$ 32.420,00** (dez/2026). A triagem consulta o valor atualizado no Banco Central e avisa o limite do dia.
 
 ## Começo rápido
 
@@ -65,6 +68,9 @@ pequenas-causas-ai/
 ├── .claude/
 │   ├── commands/processa-ja.md  # comando que orquestra o fluxo
 │   └── skills/                  # uma skill por fase
+├── scripts/                     # regras determinísticas (triagem, salário mínimo)
+├── dados/sistemas_tjsp.json     # eproc ou e-SAJ, com fonte e data de verificação
+├── tests/                       # pytest
 ├── schemas/caso.schema.json     # contrato do pacote do caso
 ├── exemplos/caso-exemplo.json   # caso fictício para testes
 ├── casos/                       # seus casos (fora do Git)
@@ -74,12 +80,20 @@ pequenas-causas-ai/
     └── ARQUITETURA.md
 ```
 
+## Rodando os testes
+
+```bash
+pip install -r requirements-dev.txt
+pytest            # offline
+pytest --rede     # inclui a consulta real ao salário mínimo no Banco Central
+```
+
 ## Status
 
 | Fase | Status |
 |------|--------|
 | 0. Estrutura, manual, arquitetura | ✅ |
-| 1. Triagem | 🚧 |
+| 1. Triagem | ✅ |
 | 2. Entrevista e pacote do caso | 🚧 |
 | 3. Jurisprudência | 🚧 |
 | 4. Redação e PDF | 🚧 |

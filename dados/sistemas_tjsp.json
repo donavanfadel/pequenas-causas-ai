@@ -1,0 +1,23 @@
+{
+  "descricao": "Sistema de peticionamento inicial do Juizado Especial Cível (JEC) no TJSP. Atualize 'verificado_em' sempre que conferir as fontes.",
+  "verificado_em": "2026-12-13",
+  "validade_dias": 90,
+  "jec": {
+    "sistema_padrao": "eproc",
+    "fundamento": "O TJSP informa que o Juizado Especial Cível é uma das competências já implementadas no eproc (notícia de 10/12/2026). A implantação do JEC (Ciclo 1) começou em 31/03/2025 e o cronograma oficial previa todas as RAJs até 30/06/2025.",
+    "excecoes_esaj": [],
+    "consulta_oficial": "https://www.tjsp.jus.br/PeticionamentoEletronico",
+    "fontes": [
+      {
+        "titulo": "TJSP implementará eproc nas competências restantes até o fim de 2027",
+        "data": "2026-12-10",
+        "url": "https://www.tjsp.jus.br/Eproc/Noticias/Noticia?codigoNoticia=116287"
+      },
+      {
+        "titulo": "TJSP divulga cronograma de implementação do eproc nas competências do JEC, Colégio Recursal e Cejusc",
+        "data": "2025-02-13",
+        "url": "https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=106145"
+      }
+    ]
+  }
+}

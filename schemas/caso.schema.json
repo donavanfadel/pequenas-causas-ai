@@ -4,33 +4,164 @@
   "title": "Pacote do caso — Processa Já",
   "description": "Contrato entre as fases. Tudo que a petição e o preenchimento do eproc usam sai daqui.",
   "type": "object",
-  "required": ["id", "fase_atual", "triagem", "autor", "reus", "fatos", "pedidos", "valor_causa", "provas"],
+  "required": [
+    "id",
+    "fase_atual",
+    "triagem",
+    "autor",
+    "reus",
+    "fatos",
+    "pedidos",
+    "valor_causa",
+    "provas"
+  ],
   "properties": {
-    "id": { "type": "string", "description": "AAAA-MM-DD-apelido" },
-    "fase_atual": { "enum": ["triagem", "entrevista", "jurisprudencia", "redacao", "protocolo", "concluido"] },
+    "id": {
+      "type": "string",
+      "description": "AAAA-MM-DD-apelido"
+    },
+    "fase_atual": {
+      "enum": [
+        "triagem",
+        "entrevista",
+        "jurisprudencia",
+        "redacao",
+        "protocolo",
+        "concluido"
+      ]
+    },
     "triagem": {
       "type": "object",
-      "required": ["cabe_no_jec", "motivo", "comarca", "sistema"],
+      "required": [
+        "cabe_no_jec",
+        "motivo"
+      ],
       "properties": {
-        "cabe_no_jec": { "type": "boolean" },
-        "motivo": { "type": "string" },
-        "comarca": { "type": "string", "description": "Comarca competente (ex.: domicílio do autor em relação de consumo)" },
-        "sistema": { "enum": ["eproc", "esaj"], "description": "Sistema em uso na comarca" },
-        "renuncia_excedente": { "type": "boolean", "default": false }
+        "cabe_no_jec": {
+          "type": "boolean"
+        },
+        "motivo": {
+          "type": "string"
+        },
+        "comarca": {
+          "type": "string",
+          "description": "Comarca competente (ex.: domicílio do autor em relação de consumo)"
+        },
+        "sistema": {
+          "enum": [
+            "eproc",
+            "esaj"
+          ],
+          "description": "Sistema em uso na comarca"
+        },
+        "renuncia_excedente": {
+          "type": "boolean",
+          "default": false
+        },
+        "encaminhamento": {
+          "type": "string",
+          "description": "Para onde orientar o usuário quando o caso não cabe no JEC"
+        },
+        "fundamento_foro": {
+          "type": "string",
+          "description": "Por que esta comarca é a competente (Lei 9.099, art. 4º)"
+        },
+        "salario_minimo": {
+          "type": "object",
+          "required": [
+            "valor",
+            "consultado_em",
+            "fonte"
+          ],
+          "description": "Salário mínimo consultado na hora da triagem, nunca fixo no código",
+          "properties": {
+            "valor": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mes_referencia": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "consultado_em": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "fonte": {
+              "type": "string"
+            }
+          }
+        },
+        "teto_sem_advogado": {
+          "type": "number",
+          "minimum": 0,
+          "description": "20 salários mínimos na data da triagem (Lei 9.099, art. 9º)"
+        },
+        "alertas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Pontos para o usuário confirmar"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "cabe_no_jec": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "comarca",
+              "sistema",
+              "salario_minimo",
+              "teto_sem_advogado"
+            ]
+          }
+        }
+      ]
+    },
+    "autor": {
+      "$ref": "#/$defs/parte"
+    },
+    "reus": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/parte"
       }
     },
-    "autor": { "$ref": "#/$defs/parte" },
-    "reus": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/parte" } },
     "fatos": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["data", "descricao"],
+        "required": [
+          "data",
+          "descricao"
+        ],
         "properties": {
-          "data": { "type": "string", "format": "date" },
-          "descricao": { "type": "string" },
-          "provas": { "type": "array", "items": { "type": "string" }, "description": "ids das provas que sustentam o fato" }
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "provas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ids das provas que sustentam o fato"
+          }
         }
       }
     },
@@ -39,58 +170,134 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["tipo", "descricao"],
+        "required": [
+          "tipo",
+          "descricao"
+        ],
         "properties": {
-          "tipo": { "enum": ["restituicao", "danos_materiais", "danos_morais", "obrigacao_de_fazer", "declaratoria", "tutela_urgencia", "outro"] },
-          "descricao": { "type": "string" },
-          "valor": { "type": "number", "minimum": 0 }
+          "tipo": {
+            "enum": [
+              "restituicao",
+              "danos_materiais",
+              "danos_morais",
+              "obrigacao_de_fazer",
+              "declaratoria",
+              "tutela_urgencia",
+              "outro"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "number",
+            "minimum": 0
+          }
         }
       }
     },
-    "valor_causa": { "type": "number", "minimum": 0, "description": "Soma dos pedidos com valor" },
+    "valor_causa": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Soma dos pedidos com valor"
+    },
     "provas": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "descricao", "arquivo"],
+        "required": [
+          "id",
+          "descricao",
+          "arquivo"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "descricao": { "type": "string" },
-          "arquivo": { "type": "string", "description": "Caminho relativo dentro da pasta do caso, em PDF" }
+          "id": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "arquivo": {
+            "type": "string",
+            "description": "Caminho relativo dentro da pasta do caso, em PDF"
+          }
         }
       }
     },
     "protocolo": {
       "type": "object",
       "properties": {
-        "preenchido_em": { "type": "string", "format": "date-time" },
-        "print_revisao": { "type": "string" },
-        "protocolado_pelo_usuario": { "type": "boolean" },
-        "numero_processo": { "type": "string" }
+        "preenchido_em": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "print_revisao": {
+          "type": "string"
+        },
+        "protocolado_pelo_usuario": {
+          "type": "boolean"
+        },
+        "numero_processo": {
+          "type": "string"
+        }
       }
     }
   },
   "$defs": {
     "parte": {
       "type": "object",
-      "required": ["tipo", "nome", "documento"],
+      "required": [
+        "tipo",
+        "nome",
+        "documento"
+      ],
       "properties": {
-        "tipo": { "enum": ["pessoa_fisica", "microempresa", "pessoa_juridica"] },
-        "nome": { "type": "string" },
-        "documento": { "type": "string", "description": "CPF ou CNPJ" },
+        "tipo": {
+          "enum": [
+            "pessoa_fisica",
+            "microempresa",
+            "empresa_pequeno_porte",
+            "pessoa_juridica"
+          ]
+        },
+        "nome": {
+          "type": "string"
+        },
+        "documento": {
+          "type": "string",
+          "description": "CPF ou CNPJ"
+        },
         "endereco": {
           "type": "object",
           "properties": {
-            "logradouro": { "type": "string" },
-            "numero": { "type": "string" },
-            "bairro": { "type": "string" },
-            "cidade": { "type": "string" },
-            "uf": { "type": "string", "minLength": 2, "maxLength": 2 },
-            "cep": { "type": "string" }
+            "logradouro": {
+              "type": "string"
+            },
+            "numero": {
+              "type": "string"
+            },
+            "bairro": {
+              "type": "string"
+            },
+            "cidade": {
+              "type": "string"
+            },
+            "uf": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "cep": {
+              "type": "string"
+            }
           }
         },
-        "email": { "type": "string" },
-        "telefone": { "type": "string" }
+        "email": {
+          "type": "string"
+        },
+        "telefone": {
+          "type": "string"
+        }
       }
     }
   }

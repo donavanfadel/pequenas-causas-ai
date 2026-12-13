@@ -57,6 +57,7 @@ Um agente no Claude Code que leva uma pessoa sem advogado do relato do problema 
 - Abre `https://eproc1g.tjsp.jus.br/eproc`, pede login, espera.
 - Preenche: comarca, valor da causa, rito Juizado Especial, área, classe, sigilo, renúncia do excedente, partes, anexos.
 - Mapa de telas documentado na skill, baseado no manual oficial "Eproc para o Cidadão — Ajuizamento de Ações".
+- Antes de preencher, consulta o salário mínimo de novo (vale o da data do protocolo). Se o teto mudou desde a triagem e o caso tem renúncia ao excedente, avisa o usuário.
 - Para na revisão com print. Testado de ponta a ponta com `exemplos/caso-exemplo.json` **sem protocolar**.
 
 ## 5. Como desenvolver

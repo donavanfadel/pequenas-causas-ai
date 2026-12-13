@@ -10,6 +10,7 @@ description: Fase 5 do Processa Já. Abre o eproc do TJSP no navegador via Playw
 ## Pré-requisitos
 - `caso.json` completo, `peticao.pdf` gerada e aprovada pelo usuário
 - Comarca com `sistema: "eproc"`
+- Salário mínimo consultado de novo (`python scripts/salario_minimo.py`): o teto que vale é o da data do protocolo
 
 ## Fluxo
 1. Abrir https://eproc1g.tjsp.jus.br/eproc (base 1º grau — Cível e Juizado Especial).

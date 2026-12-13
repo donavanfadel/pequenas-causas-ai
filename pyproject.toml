@@ -1,0 +1,11 @@
+[project]
+name = "processa-ja"
+version = "0.1.0"
+description = "Abra uma ação no Juizado Especial Cível com IA — Claude Code + Playwright MCP"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]
+markers = ["rede: acessa a internet (rode com: pytest --rede)"]

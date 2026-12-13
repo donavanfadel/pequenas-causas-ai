@@ -14,3 +14,9 @@ node_modules/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
