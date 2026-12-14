@@ -1,0 +1,20 @@
+name: Sugestão
+description: Uma ideia para melhorar o Processa Já
+title: "[Sugestão] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Esta página é pública.** Não cole dados pessoais nem trechos do seu caso.
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a sua ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Que problema ela resolve?
+      description: Por exemplo, "eu não entendi a pergunta X" ou "faltou explicar o campo Y".

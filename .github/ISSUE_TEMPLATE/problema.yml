@@ -1,0 +1,66 @@
+name: Relatar um problema
+description: O agente travou, errou ou fez algo estranho
+title: "[Problema] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por testar o Processa Já!
+
+        > **Atenção: esta página é pública.** Não cole CPF, CNPJ, nome, endereço, telefone, e-mail, número de processo nem trechos do seu caso ou da sua petição. Troque por algo genérico, como "FULANO" ou "000.000.000-00".
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: Em que etapa aconteceu?
+      options:
+        - Início (apresentação, aviso do certificado)
+        - 1. Triagem
+        - 2. Entrevista e documentos
+        - 3. Jurisprudência
+        - 4. Petição e PDF
+        - 5. Protocolo no eproc
+        - Instalação
+        - Não sei
+    validations:
+      required: true
+  - type: textarea
+    id: o_que_aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: Conte o que o agente fez ou mostrou. Sem dados pessoais.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse?
+  - type: dropdown
+    id: agente
+    attributes:
+      label: Qual agente você usou?
+      options:
+        - Claude Code (app desktop)
+        - Claude Code (terminal)
+        - Codex
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema operacional
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04...
+  - type: textarea
+    id: mensagem_erro
+    attributes:
+      label: Mensagem de erro (se houver)
+      description: Cole o texto do erro. Confira antes se não há dados pessoais nele.
+      render: text
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Confirmo que não colei dados pessoais nem trechos do meu caso.
+          required: true
