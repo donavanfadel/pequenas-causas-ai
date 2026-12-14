@@ -251,6 +251,19 @@
         }
       }
     },
+    "peticao": {
+      "type": "object",
+      "description": "Fase 4: petição gerada e aprovada pelo usuário. A fase 5 confere o hash antes de anexar.",
+      "required": ["arquivo_pdf", "sha256_pdf", "aprovada_pelo_usuario"],
+      "properties": {
+        "arquivo_md": { "type": "string" },
+        "arquivo_pdf": { "type": "string", "pattern": "(?i)\\.pdf$" },
+        "sha256_pdf": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "conferida_em": { "type": "string", "format": "date-time" },
+        "aprovada_pelo_usuario": { "type": "boolean" },
+        "aprovada_em": { "type": "string", "format": "date-time" }
+      }
+    },
     "protocolo": {
       "type": "object",
       "properties": {

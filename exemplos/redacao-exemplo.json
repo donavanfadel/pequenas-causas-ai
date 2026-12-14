@@ -1,0 +1,40 @@
+{
+  "caso_id": "2026-12-01-loja-exemplo",
+  "relacao_de_consumo": true,
+  "fatos": [
+    "Em 05/10/2026, a parte autora comprou um fone de ouvido no site da parte ré, pagando R$ 450,00, com entrega prevista para 15/10/2026 [p1].",
+    "Em 15/10/2026, data prevista, o produto não foi entregue [p2].",
+    "Em 20/10/2026, a parte autora reclamou no SAC da parte ré (protocolo 123456) e na plataforma consumidor.gov.br, mas o problema não foi resolvido [p3].",
+    "Assim, a parte autora pagou por um produto que não recebeu e não conseguiu solução pelos canais de atendimento, razão pela qual propõe esta ação."
+  ],
+  "direito": [
+    {
+      "titulo": "Da relação de consumo",
+      "paragrafos": [
+        "A parte autora comprou o produto como destinatária final, e a parte ré vende produtos pela internet com habitualidade. Trata-se, portanto, de relação de consumo (CDC, arts. 2º e 3º)."
+      ]
+    },
+    {
+      "titulo": "Da restituição do valor pago",
+      "paragrafos": [
+        "Quando o fornecedor não cumpre a oferta, a lei prevê que o consumidor pode desistir da compra e receber de volta o que pagou, com correção monetária, além de perdas e danos (CDC, art. 35, III). A parte autora pagou R$ 450,00 e não recebeu o produto, por isso pede a devolução desse valor."
+      ]
+    },
+    {
+      "titulo": "Dos danos morais",
+      "paragrafos": [
+        "O consumidor tem direito à reparação dos danos morais (CDC, art. 6º, VI), e o fornecedor responde pela falha do serviço independentemente de culpa (CDC, art. 14). No caso, além de não entregar o produto, a parte ré não resolveu o problema mesmo após reclamação no SAC e no consumidor.gov.br, obrigando a parte autora a perder tempo e a recorrer ao Judiciário. Por isso, pede-se indenização por danos morais."
+      ]
+    },
+    {
+      "titulo": "Da inversão do ônus da prova",
+      "paragrafos": [
+        "A parte autora apresenta o comprovante da compra, a tela de rastreio sem entrega e os protocolos de reclamação. Diante da verossimilhança das alegações, pede-se a inversão do ônus da prova (CDC, art. 6º, VIII), cabendo à parte ré provar a entrega do produto, se alegar que entregou."
+      ]
+    }
+  ],
+  "pedidos": [
+    "a condenação da parte ré a devolver o valor pago pelo produto, com correção monetária e juros",
+    "a condenação da parte ré ao pagamento de indenização por danos morais, pelo descaso e pelo tempo perdido"
+  ]
+}

@@ -1,5 +1,6 @@
 jsonschema>=4.20
 pillow>=10
+reportlab>=4
 juscraper>=0.6
 mcp>=1.2
 # opcional, para fotos HEIC do iPhone: pillow-heif

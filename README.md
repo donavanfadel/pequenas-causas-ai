@@ -25,12 +25,13 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 | 1 | `triagem-jec` | Verifica se o caso cabe no JEC: valor, complexidade, quem pode ser autor, foro, eproc ou e-SAJ |
 | 2 | `entrevista-caso` | Entrevista guiada; gera o **pacote do caso** (`caso.json`) e o checklist de provas |
 | 3 | `pesquisa-jurisprudencia` | Busca decisões reais; só entra na petição o que tiver fonte verificável |
-| 4 | `redacao-peticao` | Redige a petição inicial e gera o PDF |
+| 4 | `redacao-peticao` | Redige a petição inicial, gera o PDF e confere que nada saiu de fora do caso |
 | 5 | `protocolo-eproc` | Abre o eproc no navegador, **espera você fazer login**, preenche tudo e **para antes de protocolar** |
 
 ## Por que é diferente de "pedir uma petição pro ChatGPT"
 
 - **Não inventa jurisprudência.** As decisões vêm de busca real nas Turmas Recursais do TJSP (MCP próprio do projeto), com link oficial do inteiro teor. O validador recusa qualquer decisão que não tenha vindo da busca.
+- **Não inventa fatos nem valores.** Uma conferência automática compara a petição com o caso e recusa valor, data, número, artigo de lei ou citação que não estejam no pacote. O PDF só segue para o protocolo depois que você aprova.
 - **Não para no texto.** Um agente com navegador (Playwright MCP) preenche o eproc de verdade, lendo a tela a cada passo em vez de depender de seletores fixos.
 - **Humano no controle.** Senha, login e o clique final são sempre seus. O agente nunca vê sua credencial.
 - **Funciona com outros agentes.** O padrão é o Claude Code, mas o `AGENTS.md` permite usar Codex e outros com as mesmas regras.
@@ -71,7 +72,7 @@ pequenas-causas-ai/
 ├── .claude/
 │   ├── commands/processa-ja.md  # comando que orquestra o fluxo
 │   └── skills/                  # uma skill por fase
-├── scripts/                     # triagem, salário mínimo, validação, imagem → PDF, jurisprudência, MCP
+├── scripts/                     # triagem, salário mínimo, validação, imagem → PDF, jurisprudência, MCP, petição
 ├── dados/sistemas_tjsp.json     # eproc ou e-SAJ, com fonte e data de verificação
 ├── tests/                       # pytest
 ├── schemas/caso.schema.json     # contrato do pacote do caso
@@ -99,7 +100,7 @@ pytest --rede     # inclui a consulta real ao salário mínimo no Banco Central
 | 1. Triagem | ✅ |
 | 2. Entrevista e pacote do caso | ✅ |
 | 3. Jurisprudência | ✅ |
-| 4. Redação e PDF | 🚧 |
+| 4. Redação e PDF | ✅ |
 | 5. Protocolo no eproc | 🚧 |
 
 ## Autor

@@ -40,6 +40,9 @@ O Playwright MCP entrega ao modelo um snapshot de acessibilidade da página. O a
 **5. Jurisprudência só com fonte.**
 Modelos de linguagem inventam citações com facilidade. Aqui, a busca é feita por um MCP próprio (`scripts/mcp_jurisprudencia.py`, sobre a biblioteca `juscraper`) nas Turmas Recursais do TJSP, e cada resultado é gravado em `casos/<id>/jurisprudencia/buscas.json`. O validador só aceita em `jurisprudencia.json` decisões que estejam nesse registro, com os mesmos dados, trecho literal da ementa e link oficial que abre o PDF. Cache local e limite de consultas protegem o site do tribunal.
 
+**5.1. Petição híbrida e conferida.**
+O que precisa ser exato (partes, pedidos com valores, valor da causa, datas, documentos, jurisprudência) é montado por script a partir do `caso.json`; o agente escreve só os fatos e o direito, em `redacao.json`. Depois, `scripts/conferir_peticao.py` recusa qualquer valor, data, número, CPF/CNPJ, empresa, processo ou artigo de lei que não esteja no pacote do caso ou na lista conferida da skill `fundamentos-juridicos`, além de promessas de resultado. A aprovação do usuário grava o hash do PDF; a fase 5 só anexa o PDF aprovado.
+
 **6. Privacidade por padrão.**
 Dados pessoais ficam em `casos/`, que é ignorada pelo Git. Nenhum dado de caso é gravado em outro lugar do repositório.
 
@@ -49,6 +52,6 @@ Dados pessoais ficam em `casos/`, que é ignorada pelo Git. Nenhum dado de caso 
 |-------|-----------|
 | Mudança de layout do eproc | Leitura de tela + parada segura quando a tela diverge do mapa |
 | Comarcas ainda no e-SAJ | Triagem identifica o sistema; protocolo manual com o PDF |
-| Erro de fato ou valor na petição | Revisão obrigatória pelo usuário antes da fase 5 |
+| Erro de fato ou valor na petição | Conferência automática contra o caso (`conferir_peticao.py`) + aprovação do usuário com hash do PDF, conferida na fase 5 |
 | Uso como serviço pago a terceiros | Aviso legal explícito (Lei 8.906/1994) |
 | Carga excessiva em sites públicos | Poucas consultas, cache local, sem raspagem em massa |

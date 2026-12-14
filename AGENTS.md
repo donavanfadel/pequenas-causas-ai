@@ -17,6 +17,8 @@ As fases são definidas em arquivos Markdown comuns. Se o seu agente não carreg
 
 Os scripts em `scripts/` são Python puro e funcionam com qualquer agente: `pip install -r requirements.txt` na primeira vez.
 
+Na fase 4, nunca edite `peticao.md` à mão: escreva `redacao.json`, rode `python scripts/gerar_peticao.py casos/<id>` e só registre a aprovação (`python scripts/aprovar_peticao.py casos/<id> --usuario-aprovou`) depois que o usuário disser que aprova.
+
 ## Servidores MCP
 
 No Claude Code eles vêm de `.mcp.json`. Em outros agentes, cadastre-os na configuração de MCP do seu agente:

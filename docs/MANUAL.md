@@ -76,7 +76,11 @@ Ele também conta o que achou com honestidade: se as decisões se dividem sobre 
 **Opcional (STJ/STF):** quem quiser pesquisar também nos tribunais superiores pode instalar o `brlaw_mcp_server` com `python scripts/instalar_brlaw.py` (precisa de `uv` e Google Chrome).
 
 ### Etapa 4 — Petição
-O agente escreve a petição e gera o PDF. **Leia inteira.** Confira nomes, CPF/CNPJ, datas, valores e pedidos. Peça ajustes à vontade.
+O agente escreve a petição e gera o PDF (`casos/<id>/peticao.pdf`). Antes de te mostrar, uma **conferência automática** compara o texto com os dados do seu caso: se aparecer um valor, uma data, um número de protocolo, um artigo de lei ou uma decisão que não estejam no caso, a petição é recusada e o agente corrige.
+
+Mesmo assim, **leia inteira**. Confira nomes, CPF/CNPJ, datas, valores e pedidos. Peça ajustes à vontade: o agente gera de novo.
+
+Quando estiver tudo certo, diga claramente que aprova. O agente registra a aprovação junto com uma "impressão digital" (hash) do PDF. Se a petição mudar depois, a etapa 5 pede sua aprovação de novo.
 
 ### Etapa 5 — Preenchimento no eproc
 1. Uma janela do navegador abre no site do eproc.

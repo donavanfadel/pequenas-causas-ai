@@ -8,7 +8,7 @@ description: Fase 5 do Processa Já. Abre o eproc do TJSP no navegador via Playw
 > Status: rascunho (fase 0). Mapa de telas detalhado na fase 5.
 
 ## Pré-requisitos
-- `caso.json` completo, `peticao.pdf` gerada e aprovada pelo usuário
+- `caso.json` completo, `peticao.pdf` gerada e aprovada pelo usuário: `python scripts/aprovar_peticao.py casos/<id> --verificar` precisa responder `"aprovada": true` (o PDF é o mesmo que o usuário aprovou)
 - Comarca com `sistema: "eproc"`
 - Salário mínimo consultado de novo (`python scripts/salario_minimo.py`): o teto que vale é o da data do protocolo
 

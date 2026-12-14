@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/donavanfadel/pequenas-causas-ai/schemas/redacao.schema.json",
+  "title": "Redação da petição (partes escritas pelo agente)",
+  "description": "Textos que o agente escreve na fase 4. O resto da petição (endereçamento, qualificação, pedidos com valores, valor da causa, data, documentos) é montado pelo script a partir do caso.json. Nos fatos, marque as provas com [id] (ex.: [p1] ou [p1, p2]); o script troca por (doc. N).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["caso_id", "relacao_de_consumo", "fatos", "direito"],
+  "properties": {
+    "caso_id": { "type": "string" },
+    "relacao_de_consumo": {
+      "type": "boolean",
+      "description": "true quando o autor é consumidor e o réu é fornecedor; acrescenta o pedido de inversão do ônus da prova (CDC, art. 6º, VIII)"
+    },
+    "fatos": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Parágrafos do 'Dos fatos', em ordem cronológica, só com os fatos do caso.json",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "direito": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Tópicos do 'Do direito'. Artigos só no formato (Lei, art. N), e só os listados na skill fundamentos-juridicos. A jurisprudência é acrescentada pelo script a partir do jurisprudencia.json.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["titulo", "paragrafos"],
+        "properties": {
+          "titulo": { "type": "string", "minLength": 1 },
+          "paragrafos": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "pedidos": {
+      "type": "array",
+      "description": "Opcional: redação de cada pedido, na mesma ordem e quantidade de caso.json > pedidos. Sem valores: o script acrescenta o valor de cada pedido.",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}
