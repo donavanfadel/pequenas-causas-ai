@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>eproc SIMULADO — Processa Já (não é o sistema do TJSP)</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f3f4f6; color: #1f2937; }
+  header { background: #3b0a0a; color: #fff; padding: 8px 16px; }
+  header strong { color: #fde68a; }
+  .aviso { background: #fde68a; color: #3b0a0a; padding: 6px 16px; font-weight: bold; }
+  main { display: flex; }
+  nav { width: 200px; background: #374151; min-height: 90vh; padding: 8px; }
+  nav button { display: block; width: 100%; text-align: left; background: none; color: #fff; border: 0; padding: 6px; cursor: pointer; }
+  section { flex: 1; padding: 16px; background: #fff; margin: 8px; }
+  label { display: block; margin-top: 10px; font-weight: bold; font-size: 13px; }
+  input[type=text], select { min-width: 260px; padding: 4px; }
+  table { border-collapse: collapse; margin-top: 10px; }
+  td, th { border: 1px solid #d1d5db; padding: 4px 8px; font-size: 13px; }
+  .barra { margin-top: 16px; display: flex; gap: 8px; }
+  .primario { background: #1d4ed8; color: #fff; border: 0; padding: 6px 12px; cursor: pointer; }
+  .modal { position: fixed; inset: 40px 80px; background: #fff; border: 2px solid #1d4ed8; padding: 16px; overflow: auto; }
+  .oculto { display: none; }
+  .erro { color: #b91c1c; font-weight: bold; }
+  #distribuido { background: #b91c1c; color: #fff; padding: 24px; font-size: 20px; }
+</style>
+</head>
+<body>
+<header>eproc <strong>SIMULADO</strong> — réplica de testes do Processa Já, feita a partir do manual "Eproc para o Cidadão — Ajuizamento de Ações" (TJSP, 13/04/2026)</header>
+<div class="aviso">Ambiente de teste. Nada aqui é enviado ao Tribunal.</div>
+<main>
+  <nav id="menu" class="oculto" aria-label="Menu lateral">
+    <button id="menu-consulta">Consulta Processual</button>
+    <button id="menu-peticao">Petição Inicial</button>
+    <button id="menu-relatorios">Relatórios</button>
+  </nav>
+  <section id="tela"></section>
+</main>
+<div id="modal" class="modal oculto" role="dialog" aria-label="Cadastro de Endereço e Contato"></div>
+<script src="app.js"></script>
+</body>
+</html>

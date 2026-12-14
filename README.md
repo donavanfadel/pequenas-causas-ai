@@ -26,14 +26,14 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 | 2 | `entrevista-caso` | Entrevista guiada; gera o **pacote do caso** (`caso.json`) e o checklist de provas |
 | 3 | `pesquisa-jurisprudencia` | Busca decisões reais; só entra na petição o que tiver fonte verificável |
 | 4 | `redacao-peticao` | Redige a petição inicial, gera o PDF e confere que nada saiu de fora do caso |
-| 5 | `protocolo-eproc` | Abre o eproc no navegador, **espera você fazer login**, preenche tudo e **para antes de protocolar** |
+| 5 | `protocolo-eproc` | Confere o caso e o teto do dia, abre o eproc, **espera você fazer login**, preenche tudo e **para na tela de revisão**; quem clica em "Confirmar ajuizamento" é você |
 
 ## Por que é diferente de "pedir uma petição pro ChatGPT"
 
 - **Não inventa jurisprudência.** As decisões vêm de busca real nas Turmas Recursais do TJSP (MCP próprio do projeto), com link oficial do inteiro teor. O validador recusa qualquer decisão que não tenha vindo da busca.
 - **Não inventa fatos nem valores.** Uma conferência automática compara a petição com o caso e recusa valor, data, número, artigo de lei ou citação que não estejam no pacote. O PDF só segue para o protocolo depois que você aprova.
 - **Não para no texto.** Um agente com navegador (Playwright MCP) preenche o eproc de verdade, lendo a tela a cada passo em vez de depender de seletores fixos.
-- **Humano no controle.** Senha, login e o clique final são sempre seus. O agente nunca vê sua credencial.
+- **Humano no controle.** Senha, login e o clique final são sempre seus. O agente nunca vê sua credencial. No Claude Code isso é garantido por código: uma trava (`scripts/guarda_navegador.py`) bloqueia o clique em "Confirmar ajuizamento", qualquer digitação na tela de login e campos de senha.
 - **Funciona com outros agentes.** O padrão é o Claude Code, mas o `AGENTS.md` permite usar Codex e outros com as mesmas regras.
 - **Dados ficam na sua máquina.** Casos ficam em `casos/`, que é ignorada pelo Git.
 
@@ -42,7 +42,7 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado
 - Node.js 18 ou superior (para o Playwright MCP via `npx`)
 - Python 3.11 ou superior (scripts de triagem, validação e conversão de imagens; o agente instala o que faltar com `pip install -r requirements.txt`)
-- Conta gov.br ou certificado digital (para entrar no eproc)
+- Para protocolar pelo eproc: **certificado digital** (o cadastro de cidadão sem advogado, o perfil "Jus Postulandi", só é feito com certificado) e um aplicativo autenticador no celular, porque o eproc exige verificação em duas etapas. Sem certificado, as etapas 1 a 4 funcionam igual e você leva a petição impressa ao Juizado. Veja o [manual oficial de cadastro](https://tjsp.jus.br/download/EPROC/ManuaisPublicoExterno/1.1-EPROC_CIDADAO-Cadastro_Jus_postulandi_04.04.25.pdf).
 - Um caso que caiba no JEC sem advogado: **até 20 salários mínimos — hoje, R$ 32.420,00** (dez/2026). A triagem consulta o valor atualizado no Banco Central e avisa o limite do dia.
 
 ## Começo rápido
@@ -72,9 +72,9 @@ pequenas-causas-ai/
 ├── .claude/
 │   ├── commands/processa-ja.md  # comando que orquestra o fluxo
 │   └── skills/                  # uma skill por fase
-├── scripts/                     # triagem, salário mínimo, validação, imagem → PDF, jurisprudência, MCP, petição
+├── scripts/                     # triagem, salário mínimo, validação, imagem → PDF, jurisprudência, MCP, petição, protocolo, trava do navegador
 ├── dados/sistemas_tjsp.json     # eproc ou e-SAJ, com fonte e data de verificação
-├── tests/                       # pytest
+├── tests/                       # pytest e o eproc simulado (tests/eproc_simulado) para ensaiar a fase 5
 ├── schemas/caso.schema.json     # contrato do pacote do caso
 ├── exemplos/                    # caso fictício completo, com PDFs de prova fictícios
 ├── casos/                       # seus casos (fora do Git)
@@ -101,7 +101,7 @@ pytest --rede     # inclui a consulta real ao salário mínimo no Banco Central
 | 2. Entrevista e pacote do caso | ✅ |
 | 3. Jurisprudência | ✅ |
 | 4. Redação e PDF | ✅ |
-| 5. Protocolo no eproc | 🚧 |
+| 5. Protocolo no eproc | ✅ |
 
 ## Autor
 

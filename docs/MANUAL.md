@@ -34,8 +34,17 @@ Se não tiver certeza, não tem problema: a primeira etapa (triagem) verifica is
 | [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado | É o agente que conduz tudo |
 | Node.js 18 ou superior | Necessário para o navegador automatizado |
 | Git | Para baixar o projeto |
-| Conta gov.br ou certificado digital | Para você entrar no eproc |
+| Certificado digital e um app autenticador no celular | Para se cadastrar e entrar no eproc (veja abaixo). Sem certificado, dá para fazer tudo até a petição e levá-la ao Juizado |
 | Documentos do caso em PDF | Notas, prints, contratos, protocolos de reclamação |
+
+### Cadastro no eproc (só uma vez, feito por você)
+
+Para entrar com a ação pela internet sem advogado, o TJSP usa o perfil **Jus Postulandi** do eproc. Pelo [manual oficial de cadastro](https://tjsp.jus.br/download/EPROC/ManuaisPublicoExterno/1.1-EPROC_CIDADAO-Cadastro_Jus_postulandi_04.04.25.pdf), o cadastro funciona assim:
+1. No site do eproc (https://eproc1g.tjsp.jus.br/eproc), no menu à esquerda, clique em **"Cadastre-se AQUI!"** e depois em **"Cadastrar Jus Postulandi"**. O cadastro é feito **com certificado digital**.
+2. O login e a senha chegam por e-mail.
+3. A **verificação em duas etapas é obrigatória**: instale um app autenticador no celular (por exemplo Microsoft Authenticator) e ative em "Autenticação em dois fatores", na tela de login.
+
+O agente não participa do cadastro nem do login. Se você não tem certificado digital, pode fazer as etapas 1 a 4 aqui e levar a petição e os documentos ao Juizado Especial da sua comarca.
 
 ## 3. Instalação
 
@@ -83,14 +92,26 @@ Mesmo assim, **leia inteira**. Confira nomes, CPF/CNPJ, datas, valores e pedidos
 Quando estiver tudo certo, diga claramente que aprova. O agente registra a aprovação junto com uma "impressão digital" (hash) do PDF. Se a petição mudar depois, a etapa 5 pede sua aprovação de novo.
 
 ### Etapa 5 — Preenchimento no eproc
-1. Uma janela do navegador abre no site do eproc.
-2. O agente avisa: **faça o login você mesmo** (gov.br ou certificado). Ele não vê nem digita sua senha.
-3. Quando terminar, diga "pronto" no Claude Code.
-4. O agente preenche as telas, cadastra as partes e anexa os PDFs.
-5. Ele para na tela de revisão e mostra um resumo.
-6. **Confira tudo e clique você em "Protocolar".**
+1. O agente faz duas perguntas que só você responde:
+   - **Justiça gratuita.** No JEC você não paga nada para entrar com a ação; custas só aparecem se alguém recorrer. Quer pedir desde já?
+   - **Juízo 100% Digital.** As audiências e os atos ficam todos online, por vídeo. Quer optar?
+2. Ele confere tudo antes de abrir o navegador:
+   - se a petição é a mesma que você aprovou;
+   - se cada anexo é PDF de até 11 MB;
+   - o **salário mínimo do dia**: o limite de 20 salários mínimos que vale é o da data do protocolo. Se o limite mudou desde a triagem, ele avisa. Se o seu valor ficou acima do limite, ele para.
+3. Uma janela do navegador abre no site do eproc. O agente avisa: **faça o login você mesmo** (usuário e senha do eproc mais o código do app autenticador, ou certificado digital). Ele não vê nem digita sua senha nem o código.
+4. Quando terminar, diga "pronto" no Claude Code.
+5. O agente preenche as cinco telas:
+   - informações do processo;
+   - assuntos;
+   - você como autor, com endereço, e-mail e celular;
+   - a empresa ou pessoa ré;
+   - os documentos, na mesma ordem dos "doc. 1, doc. 2…" da petição.
+6. Ele clica em "Finalizar", que só mostra o resumo. Ali ele para, tira um print e mostra o resumo para você.
+7. **Confira tudo e clique você em "Confirmar ajuizamento".** O agente não consegue clicar nesse botão: uma trava no projeto bloqueia.
+8. Vem a tela de custas. Os valores aparecem riscados, porque no JEC só se paga se houver recurso. Ao fechar, aparece o **número do processo** e a chave de consulta. Anote os dois e conte o número ao agente para ele registrar no seu caso.
 
-Depois de protocolar, anote o número do processo. Você recebe as intimações pelo próprio eproc e pelo e-mail cadastrado.
+Você recebe as intimações pelo próprio eproc e pelo e-mail cadastrado.
 
 ## 5. Depois de protocolar
 
@@ -118,8 +139,12 @@ Depois de protocolar, anote o número do processo. Você recebe as intimações 
 |---------|-------------|
 | `/processa-ja` não aparece | Confirme que abriu o `claude` dentro da pasta do projeto |
 | Navegador não abre | Rode `node -v` (precisa ser 18+) e reinicie o Claude Code |
-| Login gov.br pede selo de confiabilidade | Eleve o nível da sua conta no app gov.br |
+| Não tenho login no eproc | Faça o cadastro "Jus Postulandi" (precisa de certificado digital), como explicado em "Cadastro no eproc" |
+| O eproc pede um código de 6 dígitos | É a verificação em duas etapas: abra o app autenticador no celular e digite o código você mesmo |
 | Agente parou dizendo que a tela é diferente | Normal após atualizações do eproc; descreva o que vê ou termine manualmente |
+| "Não foi possível consultar o Banco Central" | O site do Banco Central está fora do ar; tente de novo em alguns minutos (o limite precisa ser o do dia) |
+| A trava bloqueou uma ação do agente | É de propósito: login e "Confirmar ajuizamento" são seus. Faça você essa parte |
+| O eproc não encontrou seu CPF ou o da empresa | Confira o número; se a empresa não tiver CNPJ conhecido, o agente usa "Sem CPF/Sem CNPJ" |
 
 ---
 

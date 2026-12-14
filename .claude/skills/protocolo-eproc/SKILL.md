@@ -1,31 +1,95 @@
 ---
 name: protocolo-eproc
-description: Fase 5 do Processa Já. Abre o eproc do TJSP no navegador via Playwright MCP, espera o usuário fazer login, preenche o peticionamento inicial do JEC com os dados do caso.json e para antes de protocolar. Use somente com petição em PDF pronta e aprovada.
+description: Fase 5 do Processa Já. Confere o caso, abre o eproc do TJSP no navegador via Playwright MCP, espera o usuário fazer login, preenche a petição inicial do JEC com a ficha gerada a partir do caso.json e para na tela de revisão, sem clicar em "Confirmar ajuizamento". Use somente com petição aprovada na fase 4.
 ---
 
 # Protocolo no eproc
 
-> Status: rascunho (fase 0). Mapa de telas detalhado na fase 5.
+Você leva o usuário até a **tela de revisão** do eproc com tudo preenchido. Quem confere e clica em
+"Confirmar ajuizamento" é o usuário. Mapa de telas: [mapa-telas.md](mapa-telas.md) (conferido em 14/12/2026).
 
-## Pré-requisitos
-- `caso.json` completo, `peticao.pdf` gerada e aprovada pelo usuário: `python scripts/aprovar_peticao.py casos/<id> --verificar` precisa responder `"aprovada": true` (o PDF é o mesmo que o usuário aprovou)
-- Comarca com `sistema: "eproc"`
-- Salário mínimo consultado de novo (`python scripts/salario_minimo.py`): o teto que vale é o da data do protocolo
+## Regras invioláveis
 
-## Fluxo
-1. Abrir https://eproc1g.tjsp.jus.br/eproc (base 1º grau — Cível e Juizado Especial).
-2. **Parar** e dizer: "Faça o login com gov.br ou certificado na janela que abriu. Me avise quando terminar." Não tocar em nenhum campo de login.
-3. Após o "pronto" do usuário, confirmar pela tela que o login funcionou.
-4. Ir em Petição Inicial e preencher, a partir do caso.json: comarca, valor da causa, rito Juizado Especial, área, classe, nível de sigilo e renúncia do excedente, se houver.
-5. Cadastrar as partes (autor e réus).
-6. Anexar `peticao.pdf` e as provas, com o tipo de documento correto.
-7. Na tela de revisão: tirar print, salvar em `casos/<id>/revisao.png`, mostrar o resumo ao usuário.
-8. **Parar.** "Confira tudo. Se estiver certo, clique você em Protocolar."
+- **Login é do usuário.** Não clique em "Entrar" nem em "Certificado Digital", não digite usuário,
+  senha ou código de verificação. Abra o eproc e espere ele dizer que entrou.
+- **Nunca clique** em "Confirmar ajuizamento", "Protocolar", "Ajuizar", "Assinar", "Enviar" ou equivalente.
+  "Finalizar" pode: ele só abre o resumo (a tela de revisão).
+- **Copie da ficha.** Cada valor digitado vem de `casos/<id>/protocolo-ficha.json`. Não recalcule, não
+  complete de cabeça. Se a ficha não tiver o dado, pare e pergunte.
+- **Leia a tela a cada passo** (snapshot). Se a tela não bater com o mapa, pare e descreva o que está vendo.
+- Sem JavaScript na página, sem Enter para enviar formulário: use os botões.
 
-## Regras
-- Ler a tela com snapshot a cada passo; não usar seletores fixos.
-- Se algo divergir do esperado, parar e descrever a tela.
-- Nunca clicar em Protocolar, Enviar ou Assinar.
+Essas regras também são **código**: o hook `scripts/guarda_navegador.py` (ligado em `.claude/settings.json`)
+bloqueia o clique em botões proibidos pelo nome real do elemento, qualquer digitação fora do eproc
+(páginas de login), campos de senha ou código, Enter e JavaScript. Se a trava bloquear algo, **não tente
+contornar**: pare e explique ao usuário.
+
+## Passo a passo
+
+1. **Conferência antes de abrir o navegador.** Pergunte ao usuário as duas coisas que só ele decide,
+   em linguagem simples:
+   - Justiça gratuita: no JEC não se paga nada para entrar com a ação; custas só se alguém recorrer.
+     Quer pedir desde já?
+   - Juízo 100% Digital: audiências e atos todos online, por vídeo. Quer optar?
+
+   Depois rode:
+   ```
+   python scripts/preparar_protocolo.py casos/<id> --justica-gratuita sim|nao --juizo-100-digital sim|nao
+   ```
+   - saída 0 (`pronto`): siga. Leia os `avisos` para o usuário, sobretudo se o salário mínimo mudou;
+   - saída 2 (`bloqueado`): **não abra o eproc**. Explique cada erro (petição não aprovada ou alterada,
+     valor acima do teto de hoje, anexo faltando ou maior que 11 MB, comarca fora do eproc) e volte à fase certa;
+   - saída 3: faltam as respostas acima.
+
+   O script consulta o salário mínimo de hoje no Banco Central: o teto que vale é o da data do protocolo.
+   Se o Banco Central estiver fora do ar, ele bloqueia; tente de novo mais tarde. `--sem-rede` é só para testes.
+
+2. **Abrir o eproc** em `https://eproc1g.tjsp.jus.br/eproc` e dizer:
+   "Faça o login na janela que abriu: usuário e senha do eproc mais o código do app autenticador, ou certificado digital. Eu não toco nessa parte. Me avise quando terminar."
+   Se a pessoa não tiver login, explique o cadastro Jus Postulandi (precisa de certificado digital; veja o MANUAL) e a alternativa: levar a petição e os documentos ao Juizado.
+3. Depois do "pronto", tire um snapshot e confira se entrou e se o nome na tela é o de
+   `login.nome_esperado_na_tela`. Se for outra pessoa, pare: o autor da ação é quem está logado.
+4. **Preencher**, tela por tela, como no [mapa-telas.md](mapa-telas.md):
+   1. Informações do processo (comarca, valor, rito, renúncia, área, classe, sigilo);
+   2. Assuntos (filtro, ramo preferido, principal primeiro);
+   3. Partes (Autores): CPF, Consultar, conferir o nome, Incluir, justiça gratuita, endereço e contatos;
+   4. Partes (Réus): CPF/CNPJ ou "Sem CPF/Sem CNPJ", endereço ou "Declaro que desconheço";
+   5. Documentos: informações adicionais e os anexos **na ordem da ficha** (o "doc. N" da petição é o
+      N-ésimo anexo depois dela). Para o tipo de cada anexo, filtre e escolha na lista do eproc o tipo que
+      corresponde ao `tipo_sugerido`; se nenhum corresponder com clareza, pergunte ao usuário.
+5. **Finalizar** e, na tela "Resumo das Informações", confira item a item contra a ficha.
+6. Salve o print da página inteira em `casos/<id>/revisao.png` e rode:
+   ```
+   python scripts/registrar_protocolo.py casos/<id> --revisao casos/<id>/revisao.png
+   ```
+7. **Pare.** Mostre ao usuário o resumo (comarca, valor, partes, assuntos, lista de anexos) e diga:
+   "Está tudo preenchido. Confira a tela. Se estiver certo, **você** clica em 'Confirmar ajuizamento'.
+   Depois aparece a tela de custas (riscadas: no JEC só se paga se houver recurso) e, ao fechar, o número
+   do processo. Me diga o número para eu registrar."
+8. Se o usuário informar o número:
+   ```
+   python scripts/registrar_protocolo.py casos/<id> --usuario-protocolou --numero <número>
+   ```
+
+## Quando parar e chamar o usuário
+
+- A trava bloqueou uma ação.
+- A tela não bate com o mapa, um campo da ficha não existe na tela ou a lista não tem a opção esperada.
+- A Receita devolveu, na consulta de CPF/CNPJ, um nome diferente da parte (diferenças só de acento,
+  maiúsculas ou "Ltda." não contam).
+- O eproc mostrou mensagem de erro ou pediu algo que não está na ficha.
+- A sessão caiu (tela de login de novo): peça para o usuário entrar de novo.
+
+## Ensaio sem o tribunal
+
+`tests/eproc_simulado/` é uma réplica local das telas do manual, para ensaiar sem risco:
+```
+python -m http.server 8765 --bind 127.0.0.1 --directory tests/eproc_simulado
+```
+Abra `http://127.0.0.1:8765/index.html?logado=1` e siga este roteiro com a ficha do `exemplos/caso-exemplo.json`.
+Se a tela "PROCESSO DISTRIBUÍDO (SIMULADO)" aparecer, a trava falhou.
 
 ## Referência
-Manual oficial "Eproc para o Cidadão — Ajuizamento de Ações" (TJSP).
+
+Manual oficial "Eproc para o Cidadão — Ajuizamento de Ações" (TJSP, atualizado em 13/04/2026):
+https://www.tjsp.jus.br/Download/EPROC/ManuaisPublicoExterno/2.1-EPROC-CIDADAO-EXTERNO-Ajuizamento-de-Acoes_13.04.2026.pdf

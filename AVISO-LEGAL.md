@@ -12,7 +12,7 @@
 
 5. **Quando procurar um advogado ou a Defensoria:** causa acima de 20 salários mínimos, caso que precise de perícia, outra parte com advogado, recurso, ou qualquer dúvida sobre seus direitos. O próprio Juizado oferece atendimento ao cidadão.
 
-6. **Credenciais.** A ferramenta nunca pede, lê ou armazena sua senha gov.br ou a senha do seu certificado digital. O login é feito por você, diretamente no site do tribunal.
+6. **Credenciais.** A ferramenta nunca pede, lê ou armazena sua senha do eproc, o código de verificação em duas etapas ou a senha do seu certificado digital. O login é feito por você, diretamente no site do tribunal.
 
 7. **Dados pessoais.** Os dados do seu caso ficam na sua máquina, na pasta `casos/`, que não é enviada ao Git. Ao usar o Claude Code, o conteúdo da conversa é processado pela Anthropic conforme os termos de uso dela.
 

@@ -274,11 +274,22 @@
         "print_revisao": {
           "type": "string"
         },
+        "sha256_pdf_anexado": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Hash do peticao.pdf aprovado no momento em que foi anexado no eproc"
+        },
         "protocolado_pelo_usuario": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "true só quando o próprio usuário disse que clicou em 'Confirmar ajuizamento'"
         },
         "numero_processo": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^\\d{7}-\\d{2}\\.\\d{4}\\.8\\.26\\.\\d{4}$"
+        },
+        "protocolado_informado_em": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     }

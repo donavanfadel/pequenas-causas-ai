@@ -17,6 +17,8 @@ As fases são definidas em arquivos Markdown comuns. Se o seu agente não carreg
 
 Os scripts em `scripts/` são Python puro e funcionam com qualquer agente: `pip install -r requirements.txt` na primeira vez.
 
+Na fase 5, rode antes `python scripts/preparar_protocolo.py casos/<id> --justica-gratuita sim|nao --juizo-100-digital sim|nao` e só abra o eproc se ele responder `pronto`; preencha copiando de `casos/<id>/protocolo-ficha.json` e siga o [`mapa-telas.md`](.claude/skills/protocolo-eproc/mapa-telas.md). No Claude Code, a trava `scripts/guarda_navegador.py` (hook em `.claude/settings.json`) bloqueia login, "Confirmar ajuizamento" e JavaScript. **Outros agentes não carregam esse hook**: a regra vale do mesmo jeito, e você deve obedecê-la sem a trava. Se o seu agente tiver hooks, ligue o mesmo script antes e depois de cada ferramenta do navegador (`python scripts/guarda_navegador.py pre` e `pos`).
+
 Na fase 4, nunca edite `peticao.md` à mão: escreva `redacao.json`, rode `python scripts/gerar_peticao.py casos/<id>` e só registre a aprovação (`python scripts/aprovar_peticao.py casos/<id> --usuario-aprovou`) depois que o usuário disser que aprova.
 
 ## Servidores MCP

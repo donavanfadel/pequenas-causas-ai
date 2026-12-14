@@ -13,7 +13,7 @@ flowchart LR
     S3 -->|jurisprudencia.json| S4[redacao-peticao]
     S4 -->|peticao.pdf| S5[protocolo-eproc]
     S5 <-->|Playwright MCP| B[(Navegador<br/>eproc TJSP)]
-    U -.->|login gov.br<br/>e clique final| B
+    U -.->|login no eproc<br/>e clique final| B
 ```
 
 ## Decisões de projeto
@@ -33,15 +33,32 @@ O Playwright MCP entrega ao modelo um snapshot de acessibilidade da página. O a
 **4. Humano no circuito nos pontos irreversíveis.**
 | Ponto | Quem faz | Por quê |
 |-------|----------|---------|
-| Login (gov.br / certificado) | Usuário | Credencial nunca passa pelo agente |
+| Login (usuário e senha com 2FA, ou certificado) | Usuário | Credencial nunca passa pelo agente |
 | Aprovação da petição | Usuário | Responsabilidade pelo conteúdo |
-| Clique em "Protocolar" | Usuário | Ação irreversível, em nome dele |
+| Clique em "Confirmar ajuizamento" | Usuário | Ação irreversível, em nome dele; bloqueado por código para o agente |
 
 **5. Jurisprudência só com fonte.**
 Modelos de linguagem inventam citações com facilidade. Aqui, a busca é feita por um MCP próprio (`scripts/mcp_jurisprudencia.py`, sobre a biblioteca `juscraper`) nas Turmas Recursais do TJSP, e cada resultado é gravado em `casos/<id>/jurisprudencia/buscas.json`. O validador só aceita em `jurisprudencia.json` decisões que estejam nesse registro, com os mesmos dados, trecho literal da ementa e link oficial que abre o PDF. Cache local e limite de consultas protegem o site do tribunal.
 
 **5.1. Petição híbrida e conferida.**
 O que precisa ser exato (partes, pedidos com valores, valor da causa, datas, documentos, jurisprudência) é montado por script a partir do `caso.json`; o agente escreve só os fatos e o direito, em `redacao.json`. Depois, `scripts/conferir_peticao.py` recusa qualquer valor, data, número, CPF/CNPJ, empresa, processo ou artigo de lei que não esteja no pacote do caso ou na lista conferida da skill `fundamentos-juridicos`, além de promessas de resultado. A aprovação do usuário grava o hash do PDF; a fase 5 só anexa o PDF aprovado.
+
+**5.2. Protocolo com ficha e trava.**
+A fase 5 começa por `scripts/preparar_protocolo.py`, que faz as conferências e grava uma ficha com o valor exato de cada campo do eproc. As conferências são:
+- o hash da petição aprovada;
+- se a comarca usa o eproc;
+- o salário mínimo do dia;
+- o tamanho e o formato dos anexos.
+
+No navegador, o agente só copia da ficha, tela a tela, seguindo `mapa-telas.md`, que vem do manual oficial e tem data de verificação. As regras "login é do usuário" e "nunca clicar em Confirmar ajuizamento" também são código. O hook `scripts/guarda_navegador.py` lê os snapshots do Playwright e guarda o nome real de cada elemento. Antes de cada ação, ele bloqueia:
+- botões proibidos, mesmo que o agente os descreva com outro nome;
+- digitação fora do eproc;
+- campos de senha;
+- Enter;
+- JavaScript;
+- ferramentas que ele não conhece.
+
+Se o próprio script falhar, a ação é bloqueada. O ensaio de ponta a ponta roda numa réplica local das telas (`tests/eproc_simulado/`), sem tocar no tribunal.
 
 **6. Privacidade por padrão.**
 Dados pessoais ficam em `casos/`, que é ignorada pelo Git. Nenhum dado de caso é gravado em outro lugar do repositório.
@@ -50,7 +67,9 @@ Dados pessoais ficam em `casos/`, que é ignorada pelo Git. Nenhum dado de caso 
 
 | Risco | Mitigação |
 |-------|-----------|
-| Mudança de layout do eproc | Leitura de tela + parada segura quando a tela diverge do mapa |
+| Mudança de layout do eproc | Leitura de tela + mapa de telas com data de verificação + parada segura quando a tela diverge |
+| Agente clicar no botão final ou tocar no login | Trava em código (`guarda_navegador.py`) que lê o nome real dos elementos e falha fechada |
+| Teto mudar entre a triagem e o protocolo | `preparar_protocolo.py` consulta o salário mínimo do dia e bloqueia ou avisa |
 | Comarcas ainda no e-SAJ | Triagem identifica o sistema; protocolo manual com o PDF |
 | Erro de fato ou valor na petição | Conferência automática contra o caso (`conferir_peticao.py`) + aprovação do usuário com hash do PDF, conferida na fase 5 |
 | Uso como serviço pago a terceiros | Aviso legal explícito (Lei 8.906/1994) |

@@ -77,5 +77,5 @@ Uma fase por vez, sempre neste ciclo:
 ## 6. Riscos para ter em mente
 
 - O eproc muda de layout: o mapa de telas precisa de data de verificação.
-- O gov.br pode exigir nível prata/ouro ou 2FA: documentar no MANUAL quando aparecer.
+- O login do cidadão é o perfil Jus Postulandi (cadastro com certificado digital, 2FA obrigatório), documentado no MANUAL em 14/12/2026.
 - Nunca gerar processo real em testes.
