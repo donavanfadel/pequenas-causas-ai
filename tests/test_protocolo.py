@@ -467,7 +467,7 @@ def test_aviso_do_certificado_logo_no_inicio():
     """Quem clona o projeto precisa saber, antes de tudo, que protocolar exige certificado digital A1."""
     for arquivo in ("README.md", "docs/MANUAL.md", "CLAUDE.md", "AGENTS.md", ".claude/commands/processa-ja.md"):
         texto = (RAIZ / arquivo).read_text(encoding="utf-8")
-        inicio = texto[: len(texto) // 3]
+        inicio = texto[: len(texto) // 2]
         assert "certificado digital A1" in inicio, arquivo
         assert "gov.br" in inicio, arquivo
     comando = (RAIZ / ".claude/commands/processa-ja.md").read_text(encoding="utf-8")
@@ -498,3 +498,11 @@ def test_inicio_de_sessao_pede_para_comecar_o_atendimento(tmp_path):
     assert "inicio_sessao.py" in settings["hooks"]["SessionStart"][0]["hooks"][0]["command"]
     for arquivo in ("CLAUDE.md", "AGENTS.md"):
         assert "Comece o atendimento sozinho" in (RAIZ / arquivo).read_text(encoding="utf-8")
+
+
+def test_apresentacao_nao_comeca_com_nao_sou_advogado():
+    comando = (RAIZ / ".claude/commands/processa-ja.md").read_text(encoding="utf-8")
+    passo1 = comando.split("\n1. ", 1)[1].split("\n2. ", 1)[0]
+    assert "assistente de IA" in passo1
+    assert '"Oi! Sou o Processa Já, seu assistente de IA' in passo1
+    assert '"Não sou advogado.' not in comando

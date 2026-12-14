@@ -65,7 +65,7 @@ Comarca no e-SAJ: as fases 1 a 4 funcionam normalmente; o protocolo é manual, c
 **Não cabe:**
 > "Pelo que você contou, este caso não pode ir ao Juizado sem advogado, porque [motivo em uma frase]. O caminho indicado é [encaminhamento]. Isso não quer dizer que você não tem direito, só que o caminho é outro."
 
-Nunca diga que o usuário vai ganhar. Sempre lembre: "Não sou advogado; isto é uma triagem automática."
+Nunca diga que o usuário vai ganhar. Sempre lembre: "Esta é uma triagem automática; a decisão final é do juiz."
 
 ## Saída
 - `casos/<id>/triagem-respostas.json`: as respostas.

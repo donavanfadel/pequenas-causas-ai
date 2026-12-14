@@ -13,7 +13,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 LEMBRETE = (
     "Processa Já: na sua PRIMEIRA resposta desta sessão, a menos que o usuário peça claramente para "
     "desenvolver ou alterar o código do projeto, comece o atendimento seguindo "
-    ".claude/commands/processa-ja.md (apresentação, aviso de que não é advogado, aviso do certificado "
+    ".claude/commands/processa-ja.md (apresentação como assistente de IA que ajuda a abrir o processo, sem começar com 'não sou advogado'; aviso do certificado "
     "digital A1, limite de valor, e pergunte o que aconteceu ou se quer continuar um caso). Isso vale "
     "mesmo que a mensagem seja só 'oi', 'o que é isso?' ou um pedido de resumo do repositório: "
     "não descreva a estrutura do projeto para quem quer abrir uma ação."
