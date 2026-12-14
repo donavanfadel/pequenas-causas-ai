@@ -4,6 +4,14 @@ Este manual é para quem nunca entrou com uma ação na Justiça e nunca usou o 
 
 ---
 
+> [!IMPORTANT]
+> **Para protocolar a ação, você precisa de um certificado digital A1.**
+>
+> - A conta **gov.br não serve**. No eproc do TJSP, quem entra com ação sem advogado usa o cadastro "Jus Postulandi", e esse cadastro só é feito com certificado digital ([manual oficial do TJSP](https://tjsp.jus.br/download/EPROC/ManuaisPublicoExterno/1.1-EPROC_CIDADAO-Cadastro_Jus_postulandi_04.04.25.pdf)).
+> - O certificado é um **e-CPF ICP-Brasil do tipo A1**, um arquivo instalado no seu computador. Ele é comprado numa certificadora (Certisign, Serasa, Valid, Soluti e outras) e costuma ter validade de 1 ano.
+> - Também é preciso um **app autenticador no celular** (por exemplo Microsoft Authenticator), porque o eproc exige verificação em duas etapas.
+> - **Sem certificado**, o Processa Já ainda faz a triagem, a entrevista, a jurisprudência e a petição em PDF. Aí você leva a petição e os documentos ao Juizado Especial da sua cidade e protocola no balcão.
+
 ## 1. Antes de começar: seu caso cabe aqui?
 
 O Processa Já serve para o **Juizado Especial Cível (JEC)** do **Tribunal de Justiça de São Paulo**, sem advogado. Em geral, cabe quando:
@@ -34,7 +42,7 @@ Se não tiver certeza, não tem problema: a primeira etapa (triagem) verifica is
 | [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado | É o agente que conduz tudo |
 | Node.js 18 ou superior | Necessário para o navegador automatizado |
 | Git | Para baixar o projeto |
-| Certificado digital e um app autenticador no celular | Para se cadastrar e entrar no eproc (veja abaixo). Sem certificado, dá para fazer tudo até a petição e levá-la ao Juizado |
+| **Certificado digital A1** (e-CPF ICP-Brasil) e um app autenticador no celular | Para se cadastrar e entrar no eproc (veja abaixo). A conta gov.br não serve. Sem certificado, dá para fazer tudo até a petição e levá-la ao Juizado |
 | Documentos do caso em PDF | Notas, prints, contratos, protocolos de reclamação |
 
 ### Cadastro no eproc (só uma vez, feito por você)

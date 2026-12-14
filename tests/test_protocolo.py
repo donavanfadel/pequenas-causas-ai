@@ -461,3 +461,14 @@ def test_settings_liga_a_trava():
         assert f'guarda_navegador.py" {modo}' in comando
     # se o script quebrar (exit 1), a ação é bloqueada mesmo assim (exit 2)
     assert settings["hooks"]["PreToolUse"][0]["hooks"][0]["command"].endswith("|| exit 2")
+
+
+def test_aviso_do_certificado_logo_no_inicio():
+    """Quem clona o projeto precisa saber, antes de tudo, que protocolar exige certificado digital A1."""
+    for arquivo in ("README.md", "docs/MANUAL.md", "CLAUDE.md", "AGENTS.md", ".claude/commands/processa-ja.md"):
+        texto = (RAIZ / arquivo).read_text(encoding="utf-8")
+        inicio = texto[: len(texto) // 3]
+        assert "certificado digital A1" in inicio, arquivo
+        assert "gov.br" in inicio, arquivo
+    comando = (RAIZ / ".claude/commands/processa-ja.md").read_text(encoding="utf-8")
+    assert comando.index("certificado digital A1") < comando.index("salario_minimo.py")

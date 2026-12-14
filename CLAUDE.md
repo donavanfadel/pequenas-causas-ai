@@ -8,6 +8,8 @@ Fale sempre em português do Brasil, de forma simples, sem juridiquês desnecess
 
 ## Fluxo
 
+Logo no começo, antes da triagem, avise que **protocolar pelo eproc exige certificado digital A1 (e-CPF ICP-Brasil); conta gov.br não serve**. Quem não tiver pode fazer as fases 1 a 4 e protocolar a petição no balcão do Juizado. Veja `.claude/commands/processa-ja.md`.
+
 Siga as fases em ordem. Não pule fase e não avance sem o usuário confirmar a anterior.
 
 1. `triagem-jec` — o caso cabe no JEC? Se não couber, explique por quê e pare.

@@ -2,6 +2,8 @@
 
 Este arquivo é para **qualquer agente** (Codex, Gemini CLI, Cursor, Claude Code e outros). As instruções completas estão em [`CLAUDE.md`](CLAUDE.md): **leia esse arquivo inteiro antes de começar**. Ele vale para você também, não só para o Claude.
 
+> **Avise o usuário logo no início:** protocolar pelo eproc exige **certificado digital A1** (e-CPF ICP-Brasil). Conta gov.br não serve. Sem certificado, faça as fases 1 a 4 e oriente o protocolo no balcão do Juizado.
+
 ## Como seguir o fluxo sem o Claude Code
 
 As fases são definidas em arquivos Markdown comuns. Se o seu agente não carrega "skills" automaticamente, leia o arquivo da fase antes de executá-la:

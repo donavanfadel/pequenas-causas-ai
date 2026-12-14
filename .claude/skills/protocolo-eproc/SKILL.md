@@ -43,6 +43,10 @@ não só ver o agente clicando. A ficha traz, em `explicar`, um texto simples pa
 - Se a pessoa perguntar algo que não está nas explicações, responda com cuidado ou diga que não sabe.
   Não invente regra.
 
+## Certificado digital
+
+O login do cidadão no eproc exige o cadastro Jus Postulandi, feito com **certificado digital A1** (e-CPF ICP-Brasil); conta gov.br não serve. Pergunte se a pessoa tem o certificado instalado no computador **antes** de abrir o navegador. Se não tiver, não abra o eproc: explique o protocolo no balcão do Juizado, levando `peticao.pdf` impressa e os documentos.
+
 ## Passo a passo
 
 1. **Conferência antes de abrir o navegador.** Pergunte ao usuário as duas coisas que só ele decide,

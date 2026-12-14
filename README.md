@@ -5,6 +5,14 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 
 [![testes](https://github.com/donavanfadel/pequenas-causas-ai/actions/workflows/testes.yml/badge.svg)](https://github.com/donavanfadel/pequenas-causas-ai/actions/workflows/testes.yml)
 
+> [!IMPORTANT]
+> **Para protocolar a ação, você precisa de um certificado digital A1.**
+>
+> - A conta **gov.br não serve**. No eproc do TJSP, quem entra com ação sem advogado usa o cadastro "Jus Postulandi", e esse cadastro só é feito com certificado digital ([manual oficial do TJSP](https://tjsp.jus.br/download/EPROC/ManuaisPublicoExterno/1.1-EPROC_CIDADAO-Cadastro_Jus_postulandi_04.04.25.pdf)).
+> - O certificado é um **e-CPF ICP-Brasil do tipo A1**, um arquivo instalado no seu computador. Ele é comprado numa certificadora (Certisign, Serasa, Valid, Soluti e outras) e costuma ter validade de 1 ano.
+> - Também é preciso um **app autenticador no celular** (por exemplo Microsoft Authenticator), porque o eproc exige verificação em duas etapas.
+> - **Sem certificado**, o Processa Já ainda faz a triagem, a entrevista, a jurisprudência e a petição em PDF. Aí você leva a petição e os documentos ao Juizado Especial da sua cidade e protocola no balcão.
+
 > Repositório: `pequenas-causas-ai` · Produto: **Processa Já** · Tribunal suportado: **TJSP (eproc)**
 
 > [!WARNING]
@@ -42,7 +50,7 @@ Você conta o que aconteceu, o Claude Code organiza o caso, escreve a petição,
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) instalado e logado
 - Node.js 18 ou superior (para o Playwright MCP via `npx`)
 - Python 3.11 ou superior (scripts de triagem, validação e conversão de imagens; o agente instala o que faltar com `pip install -r requirements.txt`)
-- Para protocolar pelo eproc: **certificado digital** (o cadastro de cidadão sem advogado, o perfil "Jus Postulandi", só é feito com certificado) e um aplicativo autenticador no celular, porque o eproc exige verificação em duas etapas. Sem certificado, as etapas 1 a 4 funcionam igual e você leva a petição impressa ao Juizado. Veja o [manual oficial de cadastro](https://tjsp.jus.br/download/EPROC/ManuaisPublicoExterno/1.1-EPROC_CIDADAO-Cadastro_Jus_postulandi_04.04.25.pdf).
+- Para protocolar pelo eproc: **certificado digital A1** (e-CPF ICP-Brasil; conta gov.br não serve, porque o cadastro de cidadão sem advogado, o perfil "Jus Postulandi", só é feito com certificado) e um aplicativo autenticador no celular, porque o eproc exige verificação em duas etapas. Sem certificado, as etapas 1 a 4 funcionam igual e você leva a petição impressa ao Juizado. Veja o [manual oficial de cadastro](https://tjsp.jus.br/download/EPROC/ManuaisPublicoExterno/1.1-EPROC_CIDADAO-Cadastro_Jus_postulandi_04.04.25.pdf).
 - Um caso que caiba no JEC sem advogado: **até 20 salários mínimos — hoje, R$ 32.420,00** (dez/2026). A triagem consulta o valor atualizado no Banco Central e avisa o limite do dia.
 
 ## Começo rápido
