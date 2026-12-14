@@ -24,6 +24,25 @@ bloqueia o clique em botões proibidos pelo nome real do elemento, qualquer digi
 (páginas de login), campos de senha ou código, Enter e JavaScript. Se a trava bloquear algo, **não tente
 contornar**: pare e explique ao usuário.
 
+## Explique cada coisa ao usuário
+
+A pessoa provavelmente nunca viu o eproc. Ela precisa entender **o que está sendo preenchido e por quê**,
+não só ver o agente clicando. A ficha traz, em `explicar`, um texto simples para cada tela e cada campo
+(a fonte única é `dados/explicacoes_eproc.json`, com base legal conferida). Use esses textos:
+
+- **Antes de cada tela**, diga em uma ou duas frases o `resumo` da tela.
+- **Campos `quem_decide: "caso"`**: preencha e conte o que foi posto e por quê (ex.: "Coloquei Cidade
+  Fictícia: é onde você mora, e a lei deixa você entrar com a ação aí").
+- **Campos `quem_decide: "usuario"`**: **pergunte antes de marcar**, com a explicação e as consequências.
+  Não decida por ele. Na tela 5, passe pelas caixas de "Informações adicionais" uma a uma.
+  - Prioridade por doença grave ou deficiência: pergunte com delicadeza se a pessoa quer pedir.
+  - Lei 14.289: a pessoa não precisa contar a condição; basta dizer se quer a proteção.
+  - Se ela marcar alguma prioridade, avise que pode ser pedido documento que comprove.
+- **Campos `quem_decide: "nao_se_aplica"`**: deixe como está e diga em uma frase por que não se aplica.
+- Fale sem juridiquês. A referência à lei pode ir entre parênteses, para quem quiser conferir.
+- Se a pessoa perguntar algo que não está nas explicações, responda com cuidado ou diga que não sabe.
+  Não invente regra.
+
 ## Passo a passo
 
 1. **Conferência antes de abrir o navegador.** Pergunte ao usuário as duas coisas que só ele decide,

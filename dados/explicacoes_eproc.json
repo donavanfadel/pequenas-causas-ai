@@ -1,0 +1,200 @@
+{
+  "descricao": "O que o agente explica ao usuário, em linguagem simples, em cada campo da petição inicial no eproc (fase 5). 'quem_decide': 'caso' = vem dos dados do caso (só explicar); 'usuario' = perguntar antes de preencher; 'nao_se_aplica' = deixar como está e dizer por quê. Atualize 'verificado_em' ao revisar.",
+  "verificado_em": "2026-12-14",
+  "fontes": [
+    {"titulo": "Manual Eproc para o Cidadão — Ajuizamento de Ações (TJSP, 13/04/2026)", "url": "https://www.tjsp.jus.br/Download/EPROC/ManuaisPublicoExterno/2.1-EPROC-CIDADAO-EXTERNO-Ajuizamento-de-Acoes_13.04.2026.pdf"},
+    {"titulo": "Lei 9.099/1995 (Juizados Especiais)", "url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm"},
+    {"titulo": "CPC — Lei 13.105/2015", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"},
+    {"titulo": "Resolução CNJ 345/2020 (Juízo 100% Digital)", "url": "https://atos.cnj.jus.br/atos/detalhar/3512"},
+    {"titulo": "Lei 14.289/2022 (sigilo de pessoas com HIV, hepatites crônicas, hanseníase e tuberculose)", "url": "https://planalto.gov.br/ccivil_03/_Ato2019-2022/2022/Lei/L14289.htm"},
+    {"titulo": "Estatuto da Pessoa com Deficiência — Lei 13.146/2015", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm"}
+  ],
+  "telas": {
+    "tela_1_informacoes_do_processo": {
+      "titulo": "Informações do processo",
+      "resumo": "Aqui se diz onde a ação vai correr, quanto ela vale e que tipo de processo é.",
+      "campos": {
+        "desejo_entrar_com_a_acao_em": {
+          "rotulo": "Desejo entrar com a ação em",
+          "quem_decide": "caso",
+          "explicacao": "É a cidade (comarca) onde o processo vai correr e onde serão as audiências. Foi definida na triagem: em compra de consumo e em pedido de reparação de dano, a lei deixa você entrar na cidade onde mora (Lei 9.099, art. 4º)."
+        },
+        "valor_da_causa": {
+          "rotulo": "Valor da causa",
+          "quem_decide": "caso",
+          "explicacao": "É a soma do que você está pedindo em dinheiro. Ele decide se o caso cabe no Juizado sem advogado: até 20 salários mínimos (Lei 9.099, art. 9º). Não muda quanto você vai receber; quem decide isso é o juiz."
+        },
+        "rito": {
+          "rotulo": "Rito",
+          "quem_decide": "caso",
+          "explicacao": "Rito é o 'caminho' do processo. 'Juizado Especial' é o caminho simples e rápido, com audiência de conciliação e sem custas na primeira fase."
+        },
+        "renuncia_valor_excedente": {
+          "rotulo": "Renuncia valor excedente legal",
+          "quem_decide": "caso",
+          "explicacao": "Só importa se o que você tem a receber passa do limite. Marcar 'Sim' quer dizer abrir mão, de vez, do que passar do teto (Lei 9.099, art. 3º, § 3º). Isso foi decidido com você na triagem e não pode ser desfeito depois."
+        },
+        "area": {
+          "rotulo": "Área",
+          "quem_decide": "caso",
+          "explicacao": "'Cível' é a área das brigas entre pessoas e empresas (consumo, cobrança, danos). A outra opção, Fazenda Pública, é para ações contra o governo, que não são o seu caso."
+        },
+        "classe_processual": {
+          "rotulo": "Classe processual",
+          "quem_decide": "caso",
+          "explicacao": "É o nome oficial do tipo de processo: 'Procedimento do Juizado Especial Cível'. Serve para o tribunal mandar o processo para o lugar certo."
+        },
+        "nivel_de_sigilo": {
+          "rotulo": "Nível de sigilo do processo",
+          "quem_decide": "caso",
+          "explicacao": "'Nível 0' quer dizer processo público, que é a regra. Segredo de justiça é só para casos que a lei protege, como família ou intimidade, e o juiz pode negar. Num caso de consumo, o normal é sem sigilo."
+        },
+        "processo_originario": {
+          "rotulo": "Processo originário",
+          "quem_decide": "nao_se_aplica",
+          "explicacao": "Só se usa quando esta ação depende de outra que já existe. Não é o seu caso, então fica em branco."
+        }
+      }
+    },
+    "tela_2_assuntos": {
+      "titulo": "Assuntos",
+      "resumo": "É a 'etiqueta' do tema do processo, de uma lista oficial. Serve para organizar e para estatística; não muda o que você está pedindo na petição.",
+      "campos": {
+        "assunto": {
+          "rotulo": "Assunto",
+          "quem_decide": "caso",
+          "explicacao": "Escolhemos os assuntos que correspondem aos seus pedidos (por exemplo, dano material e dano moral). O primeiro é o principal. Quando é relação de consumo, usamos os assuntos do ramo 'Direito do Consumidor'."
+        }
+      }
+    },
+    "tela_3_autores": {
+      "titulo": "Partes (Autores)",
+      "resumo": "Autor é quem entra com a ação: você.",
+      "campos": {
+        "documento": {
+          "rotulo": "CPF e Consultar",
+          "quem_decide": "caso",
+          "explicacao": "O eproc confere o CPF na Receita Federal e traz o nome oficial. Conferimos se é você mesmo antes de incluir."
+        },
+        "principal": {
+          "rotulo": "Principal?",
+          "quem_decide": "caso",
+          "explicacao": "Quando há mais de um autor, um deles é o principal. Como é só você, fica 'Sim'."
+        },
+        "tipo_representacao": {
+          "rotulo": "Tipo de representação",
+          "quem_decide": "nao_se_aplica",
+          "explicacao": "Serve para quem tem advogado ou é representado por alguém. Você está entrando por conta própria, então não mexemos."
+        },
+        "justica_gratuita": {
+          "rotulo": "Justiça gratuita",
+          "quem_decide": "usuario",
+          "explicacao": "No Juizado você não paga nada para entrar com a ação nem durante a primeira fase (Lei 9.099, art. 54). Custas só aparecem se alguém recorrer da sentença. Pedir justiça gratuita agora é pedir para não pagar essas custas caso você precise recorrer. Quem recebe pode pedir; o juiz decide."
+        },
+        "endereco_e_contato": {
+          "rotulo": "Adicionar endereço e contato",
+          "quem_decide": "caso",
+          "explicacao": "O eproc exige seu endereço, e-mail e celular. É por eles que o Juizado te avisa de audiências e decisões. Se mudar de endereço durante o processo, é sua obrigação avisar o Juizado."
+        },
+        "intimacao_whatsapp": {
+          "rotulo": "Recebe intimação via WhatsApp?",
+          "quem_decide": "usuario",
+          "explicacao": "Se aparecer essa coluna, ela pergunta se você aceita receber os avisos do processo pelo WhatsApp do celular cadastrado. É uma escolha sua. Se aceitar, fique atento às mensagens: um aviso recebido conta como intimação."
+        }
+      }
+    },
+    "tela_4_reus": {
+      "titulo": "Partes (Réus)",
+      "resumo": "Réu é contra quem a ação é proposta: a empresa ou a pessoa que causou o problema.",
+      "campos": {
+        "documento": {
+          "rotulo": "CPF/CNPJ e Consultar",
+          "quem_decide": "caso",
+          "explicacao": "Com o CNPJ (ou CPF), o eproc traz o nome oficial do réu na Receita. Isso evita processar a empresa errada."
+        },
+        "sem_cpf_cnpj": {
+          "rotulo": "Sem CPF/Sem CNPJ",
+          "quem_decide": "caso",
+          "explicacao": "Só usamos se você não tiver o documento do réu. Dá para seguir, mas é mais fácil o processo travar por erro de identificação. Se puder, encontre o CNPJ (nota fiscal, site da empresa, consumidor.gov.br)."
+        },
+        "endereco": {
+          "rotulo": "Endereço do réu",
+          "quem_decide": "caso",
+          "explicacao": "É onde o réu vai ser chamado (citado) para o processo. No Juizado não existe citação por edital (Lei 9.099, art. 18, § 2º): sem um endereço válido, o processo pode não andar. Por isso só marcamos 'Declaro que desconheço o endereço' se não houver mesmo nenhum endereço."
+        }
+      }
+    },
+    "tela_5_documentos": {
+      "titulo": "Documentos",
+      "resumo": "Aqui vão as opções especiais do processo e os arquivos: a petição e as provas.",
+      "campos": {
+        "prioridade_doenca_grave": {
+          "rotulo": "Requer prioridade de tramitação - Doença Grave",
+          "quem_decide": "usuario",
+          "explicacao": "Pede que o processo ande na frente da fila porque você tem doença grave (CPC, art. 1.048, I). É preciso juntar laudo ou atestado. Só marque se for o seu caso e você tiver o documento."
+        },
+        "prioridade_idoso": {
+          "rotulo": "Requer prioridade de tramitação - Idoso",
+          "quem_decide": "nao_se_aplica",
+          "explicacao": "Pessoas com 60 anos ou mais têm prioridade (CPC, art. 1.048, I). O próprio eproc marca sozinho quando o autor é idoso; não mexemos."
+        },
+        "lei_14289": {
+          "rotulo": "Processo com pessoa enquadrada na Lei 14.289",
+          "quem_decide": "usuario",
+          "explicacao": "Garante sigilo sobre a condição de quem vive com HIV, hepatites crônicas, hanseníase ou tuberculose (Lei 14.289/2022). Só marque se alguma parte estiver nessa situação e isso aparecer no processo. Você não é obrigado a contar nada a ninguém: se for o caso, diga apenas que quer essa proteção."
+        },
+        "liminar": {
+          "rotulo": "Requer Liminar/Antecipação de Tutela",
+          "quem_decide": "caso",
+          "explicacao": "Liminar é um pedido urgente, para o juiz decidir algo antes do fim do processo (por exemplo, tirar seu nome do cadastro de devedores), quando há risco de dano (CPC, art. 300). Só marcamos se a petição tiver esse pedido. Marcar sem pedido na petição não adianta."
+        },
+        "prioridade_deficiencia": {
+          "rotulo": "Requer prioridade de tramitação - Pessoa com deficiência",
+          "quem_decide": "usuario",
+          "explicacao": "Pessoas com deficiência têm prioridade na tramitação (Lei 13.146/2015, art. 9º, VII). Só marque se for o seu caso; pode ser pedido documento que comprove."
+        },
+        "juizo_100_digital": {
+          "rotulo": "Opção por Juízo 100% Digital",
+          "quem_decide": "usuario",
+          "explicacao": "Se marcar, todos os atos do processo são eletrônicos e as audiências são por vídeo, pelo celular ou computador, sem ir ao fórum (Resolução CNJ 345/2020). É uma escolha de quem entra com a ação, no momento do ajuizamento; a empresa pode se opor até a contestação. Vale a pena se você tem internet estável e um aparelho com câmera. Se preferir audiência presencial, ou não tiver como participar por vídeo, não marque."
+        },
+        "ministerio_publico": {
+          "rotulo": "Intervenção do Ministério Público",
+          "quem_decide": "nao_se_aplica",
+          "explicacao": "O Ministério Público participa só quando a lei manda, por exemplo quando há interesse de incapaz, que não pode ser parte no Juizado (Lei 9.099, art. 8º). Num caso de consumo comum, não se marca."
+        },
+        "prioridade_crianca": {
+          "rotulo": "Requer prioridade de tramitação - Criança e Adolescente",
+          "quem_decide": "nao_se_aplica",
+          "explicacao": "É para processos com criança ou adolescente como parte. Menores de idade não podem ser parte no Juizado Especial Cível (Lei 9.099, art. 8º), então não se aplica."
+        },
+        "arquivos": {
+          "rotulo": "Arquivo e Tipo",
+          "quem_decide": "caso",
+          "explicacao": "Primeiro vai a petição (tipo 'Petição inicial'), depois as provas, na mesma ordem em que a petição as chama de 'doc. 1', 'doc. 2'... Assim o juiz acha cada prova pelo número. O tipo de cada arquivo é só a etiqueta dele."
+        },
+        "sigilo_do_documento": {
+          "rotulo": "Sigilo (do documento)",
+          "quem_decide": "usuario",
+          "explicacao": "Cada arquivo pode ficar sem sigilo (a regra) ou em segredo, que só as partes e o juiz veem. Se algum documento tiver dado muito íntimo (por exemplo, exame médico), diga e podemos pedir sigilo só para ele. O juiz pode rever."
+        },
+        "finalizar": {
+          "rotulo": "Finalizar",
+          "quem_decide": "caso",
+          "explicacao": "Não envia nada. Só mostra um resumo de tudo para conferência."
+        }
+      }
+    },
+    "revisao": {
+      "titulo": "Resumo e Confirmar ajuizamento",
+      "resumo": "É a última conferência. 'Confirmar ajuizamento' envia a ação ao Juizado de verdade e não tem volta. Por isso quem clica é você.",
+      "campos": {
+        "confirmar_ajuizamento": {
+          "rotulo": "Confirmar ajuizamento",
+          "quem_decide": "usuario",
+          "explicacao": "Ao clicar, o processo é distribuído e ganha número. Depois aparece a tela de custas, com os valores riscados: no Juizado só se paga se houver recurso. Ao fechar, aparece o número do processo e a chave de consulta. Guarde os dois."
+        }
+      }
+    }
+  }
+}

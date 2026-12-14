@@ -59,6 +59,13 @@ TIPO_DOCUMENTO = {
 
 RESPOSTAS = {"sim": True, "nao": False, "não": False}
 
+# O que o agente explica ao usuário em cada tela (linguagem simples, com base legal conferida).
+ARQUIVO_EXPLICACOES = RAIZ / "dados" / "explicacoes_eproc.json"
+
+
+def explicacoes() -> dict:
+    return json.loads(ARQUIVO_EXPLICACOES.read_text(encoding="utf-8"))["telas"]
+
 
 def _documento(parte: dict) -> dict:
     """CPF/CNPJ como o eproc pede; sem número válido, a parte vai como 'Sem CPF/Sem CNPJ'."""
@@ -201,17 +208,25 @@ def preparar(pasta: Path, justica_gratuita: bool | None, juizo_100_digital: bool
         relacao_de_consumo = json.loads(redacao_path.read_text(encoding="utf-8")).get("relacao_de_consumo")
 
     if justica_gratuita is None:
-        perguntas.append(
-            "Justiça gratuita: no JEC não se paga nada para entrar com a ação; as custas só aparecem se "
-            "alguém recorrer. Quer pedir justiça gratuita desde já (para o caso de recurso)? Responda sim ou não."
-        )
+        perguntas.append("Justiça gratuita. " + explicacoes()["tela_3_autores"]["campos"]["justica_gratuita"]["explicacao"]
+                         + " Quer pedir? Responda sim ou não.")
     if juizo_100_digital is None:
-        perguntas.append(
-            "Juízo 100% Digital: as audiências e os atos ficam todos online (por vídeo). "
-            "Quer optar por ele? Responda sim ou não."
-        )
+        perguntas.append("Juízo 100% Digital. " + explicacoes()["tela_5_documentos"]["campos"]["juizo_100_digital"]["explicacao"]
+                         + " Quer optar? Responda sim ou não.")
 
     autor = caso["autor"]
+    # O eproc só deixa avançar com e-mail E celular do autor (manual, tela Partes).
+    if not autor.get("email"):
+        perguntas.append("Qual é o seu e-mail? O eproc exige um e-mail para o Juizado mandar avisos do processo. "
+                         "Grave a resposta no caso.json (autor.email) e rode este script de novo.")
+    if not autor.get("telefone"):
+        perguntas.append("Qual é o seu celular com DDD? O eproc exige um celular para contato. "
+                         "Grave a resposta no caso.json (autor.telefone) e rode este script de novo.")
+    for reu in caso.get("reus", []):
+        if not reu.get("endereco"):
+            avisos.append(f"Não há endereço de {reu['nome']}. No Juizado não existe citação por edital "
+                          "(Lei 9.099, art. 18, § 2º): sem endereço, o processo pode não andar. Pergunte ao usuário "
+                          "se ele consegue o endereço (nota fiscal, site da empresa, consumidor.gov.br) antes de seguir.")
     for parte in [autor, *caso.get("reus", [])]:
         digitos = so_digitos(parte.get("documento"))
         if digitos and not (cpf_valido(digitos) or cnpj_valido(digitos)):
@@ -278,6 +293,17 @@ def preparar(pasta: Path, justica_gratuita: bool | None, juizo_100_digital: bool
             "nunca_clicar": BOTOES_PROIBIDOS,
             "print": str((pasta / "revisao.png").resolve()),
         },
+    }
+
+    # Cada tela da ficha leva o que explicar ao usuário e o que perguntar a ele.
+    textos = explicacoes()
+    ficha["explicar"] = {
+        tela: {
+            "resumo": dados["resumo"],
+            "campos": {chave: {"rotulo": c["rotulo"], "quem_decide": c["quem_decide"], "explicacao": c["explicacao"]}
+                       for chave, c in dados["campos"].items()},
+        }
+        for tela, dados in textos.items()
     }
 
     if erros:

@@ -107,6 +107,7 @@ Quando estiver tudo certo, diga claramente que aprova. O agente registra a aprov
    - você como autor, com endereço, e-mail e celular;
    - a empresa ou pessoa ré;
    - os documentos, na mesma ordem dos "doc. 1, doc. 2…" da petição.
+   Em cada tela, o agente explica em palavras simples o que está preenchendo e por quê. Nas opções que dependem de você, ele pergunta antes de marcar: justiça gratuita, Juízo 100% Digital, prioridade por doença grave ou deficiência, sigilo de algum documento.
 6. Ele clica em "Finalizar", que só mostra o resumo. Ali ele para, tira um print e mostra o resumo para você.
 7. **Confira tudo e clique você em "Confirmar ajuizamento".** O agente não consegue clicar nesse botão: uma trava no projeto bloqueia.
 8. Vem a tela de custas. Os valores aparecem riscados, porque no JEC só se paga se houver recurso. Ao fechar, aparece o **número do processo** e a chave de consulta. Anote os dois e conte o número ao agente para ele registrar no seu caso.

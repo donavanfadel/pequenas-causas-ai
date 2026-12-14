@@ -80,6 +80,43 @@ def test_caso_exemplo_fica_pronto_com_as_respostas(tmp_path):
     assert f["conferencias"]["sha256_pdf"] == json.loads((pasta / "caso.json").read_text(encoding="utf-8"))["peticao"]["sha256_pdf"]
 
 
+def test_ficha_traz_explicacao_de_cada_tela(tmp_path):
+    pasta = caso_aprovado(tmp_path)
+    ficha = preparar(pasta, False, True, sm(1621.0), agora=AGORA)["ficha"]
+    explicar = ficha["explicar"]
+    # toda tela preenchida tem explicação, e todo campo da tela 1 também
+    for tela in ("tela_1_informacoes_do_processo", "tela_2_assuntos", "tela_3_autores", "tela_4_reus",
+                 "tela_5_documentos", "revisao"):
+        assert explicar[tela]["resumo"]
+        assert all(c["explicacao"] and c["quem_decide"] in {"caso", "usuario", "nao_se_aplica"}
+                   for c in explicar[tela]["campos"].values())
+    for campo in ficha["tela_1_informacoes_do_processo"]:
+        if campo != "valor_da_causa_por_extenso":
+            assert campo in explicar["tela_1_informacoes_do_processo"]["campos"], campo
+    # as 8 caixas de "Informações adicionais" do manual estão explicadas
+    t5 = explicar["tela_5_documentos"]["campos"]
+    for chave in ("prioridade_doenca_grave", "prioridade_idoso", "lei_14289", "liminar",
+                  "prioridade_deficiencia", "juizo_100_digital", "ministerio_publico", "prioridade_crianca"):
+        assert chave in t5
+    assert "por vídeo" in t5["juizo_100_digital"]["explicacao"]
+
+
+def test_perguntas_usam_a_explicacao(tmp_path):
+    pasta = caso_aprovado(tmp_path)
+    perguntas = preparar(pasta, None, None, sm(1621.0), agora=AGORA)["perguntas"]
+    assert perguntas[0].startswith("Justiça gratuita.") and "art. 54" in perguntas[0]
+    assert perguntas[1].startswith("Juízo 100% Digital.") and "por vídeo" in perguntas[1]
+
+
+def test_explicacoes_so_citam_lei_conhecida():
+    import re
+    textos = json.dumps(json.loads((RAIZ / "dados" / "explicacoes_eproc.json").read_text(encoding="utf-8")),
+                        ensure_ascii=False)
+    citadas = set(re.findall(r"\(((?:Lei|CPC|Resolução)[^)]*)\)", textos))
+    permitidas = ("Lei 9.099", "CPC", "Resolução CNJ 345/2020", "Lei 14.289/2022", "Lei 13.146/2015")
+    assert citadas and all(c.startswith(permitidas) for c in citadas), citadas
+
+
 def test_avisa_que_documentos_ficticios_serao_recusados(tmp_path):
     pasta = caso_aprovado(tmp_path)
     r = preparar(pasta, False, False, sm(1621.0), agora=AGORA)
@@ -161,12 +198,24 @@ def test_tutela_de_urgencia_marca_liminar(tmp_path):
     assert r["ficha"]["tela_5_documentos"]["informacoes_adicionais"]["requer_liminar_antecipacao_de_tutela"] is True
 
 
+def test_pergunta_email_e_celular_que_faltam(tmp_path):
+    caso = copy.deepcopy(CASO)
+    caso["autor"].pop("telefone")
+    pasta = montar_pasta(tmp_path, caso)
+    r = preparar(pasta, False, False, sm(1621.0), agora=AGORA)
+    assert r["situacao"] in {"faltam_respostas", "bloqueado"}
+    assert any("celular" in q for q in r["perguntas"])
+    assert not any("e-mail?" in q for q in r["perguntas"])
+
+
 def test_reu_sem_documento_e_sem_endereco(tmp_path):
     caso = copy.deepcopy(CASO)
     caso["reus"][0].pop("documento")
     caso["reus"][0].pop("endereco")
     pasta = montar_pasta(tmp_path, caso)
-    reu = preparar(pasta, False, False, sm(1621.0), agora=AGORA)["ficha"]["tela_4_reus"][0]
+    r = preparar(pasta, False, False, sm(1621.0), agora=AGORA)
+    reu = r["ficha"]["tela_4_reus"][0]
+    assert any("citação por edital" in a for a in r["avisos"])
     assert reu["sem_documento"] is True
     assert reu["endereco"] == {"desconhecido": True}
 
