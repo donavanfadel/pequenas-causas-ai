@@ -472,3 +472,29 @@ def test_aviso_do_certificado_logo_no_inicio():
         assert "gov.br" in inicio, arquivo
     comando = (RAIZ / ".claude/commands/processa-ja.md").read_text(encoding="utf-8")
     assert comando.index("certificado digital A1") < comando.index("salario_minimo.py")
+
+
+def test_inicio_de_sessao_pede_para_comecar_o_atendimento(tmp_path):
+    import subprocess
+    import sys
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import inicio_sessao
+
+    assert "Não há casos" in inicio_sessao.contexto(tmp_path)
+    (tmp_path / "casos" / "2026-12-14-x").mkdir(parents=True)
+    (tmp_path / "casos" / "2026-12-14-x" / "caso.json").write_text('{"fase": "entrevista"}', encoding="utf-8")
+    (tmp_path / "casos" / "quebrado").mkdir()
+    (tmp_path / "casos" / "quebrado" / "caso.json").write_text("{", encoding="utf-8")
+    texto = inicio_sessao.contexto(tmp_path)
+    assert "2026-12-14-x (fase: entrevista)" in texto and "quebrado (fase: ?)" in texto
+
+    saida = subprocess.run([sys.executable, str(RAIZ / "scripts" / "inicio_sessao.py")],
+                           capture_output=True, check=True)
+    dados = json.loads(saida.stdout.decode("utf-8"))
+    assert dados["hookSpecificOutput"]["hookEventName"] == "SessionStart"
+    assert "processa-ja.md" in dados["hookSpecificOutput"]["additionalContext"]
+
+    settings = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    assert "inicio_sessao.py" in settings["hooks"]["SessionStart"][0]["hooks"][0]["command"]
+    for arquivo in ("CLAUDE.md", "AGENTS.md"):
+        assert "Comece o atendimento sozinho" in (RAIZ / arquivo).read_text(encoding="utf-8")

@@ -2,6 +2,8 @@
 
 Este arquivo é para **qualquer agente** (Codex, Gemini CLI, Cursor, Claude Code e outros). As instruções completas estão em [`CLAUDE.md`](CLAUDE.md): **leia esse arquivo inteiro antes de começar**. Ele vale para você também, não só para o Claude.
 
+> **Comece o atendimento sozinho:** na primeira resposta da sessão, a menos que o usuário peça para mexer no código, siga [`.claude/commands/processa-ja.md`](.claude/commands/processa-ja.md) como se ele tivesse pedido para abrir uma ação. Não descreva o repositório para quem quer abrir uma ação.
+
 > **Avise o usuário logo no início:** protocolar pelo eproc exige **certificado digital A1** (e-CPF ICP-Brasil). Conta gov.br não serve. Sem certificado, faça as fases 1 a 4 e oriente o protocolo no balcão do Juizado.
 
 ## Como seguir o fluxo sem o Claude Code

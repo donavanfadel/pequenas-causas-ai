@@ -62,13 +62,13 @@ pip install -r requirements.txt
 claude
 ```
 
-Dentro do Claude Code:
+Escreva qualquer coisa, por exemplo "oi". O agente começa o atendimento sozinho: avisa sobre o certificado digital, explica o limite de valor e pergunta o que aconteceu. Se preferir, comece direto com:
 
-```
-/processa-ja
+```bash
+claude "/processa-ja"
 ```
 
-E conte o que aconteceu. O passo a passo completo está no [MANUAL](docs/MANUAL.md).
+Na primeira vez, o Claude Code pergunta se você confia na pasta e se pode ligar os servidores MCP e os hooks do projeto. Aceite: os hooks são o que inicia o atendimento e a trava do navegador. O passo a passo completo está no [MANUAL](docs/MANUAL.md).
 
 ## Estrutura
 
